@@ -25,6 +25,9 @@ class ChartStudioExternalModule extends AbstractExternalModule
     private const MAX_DASHBOARDS = 50;
     private const MAX_HISTORY = 10;
     private const MAX_CROSS_FILTERS = 6;
+
+    /** [project id, an existing record] used to check filter logic with REDCap::evaluateLogic(). */
+    private ?array $logicProbe = null;
     private const PLOTLY_FILE = 'js/lib/plotly-2.35.2.min.js';
 
     /* ------------------------------------------------------------------ */
@@ -204,12 +207,18 @@ class ChartStudioExternalModule extends AbstractExternalModule
         ];
     }
 
+    /**
+     * Whether a form-rights value from REDCap::getUserRights() allows viewing data.
+     * Legacy values: 0 = no access, 1 = view & edit, 2 = read-only, 3 = edit survey responses.
+     * Newer bitmask (value >= 128): 128 alone = no access; bit 1 = read-only, bit 2 = view & edit.
+     */
     private static function formViewable($value): bool
     {
-        if (method_exists('\UserRights', 'hasDataViewingRights')) {
-            return !\UserRights::hasDataViewingRights($value, 'no-access');
+        if (!is_numeric($value) || $value === '') {
+            return false;
         }
-        return is_numeric($value) && (int)$value !== 0;
+        $v = (int)$value;
+        return $v < 128 ? $v !== 0 : ($v !== 128 && ($v & 3) !== 0);
     }
 
     private function requireDesign(array $access): void
@@ -544,7 +553,7 @@ class ChartStudioExternalModule extends AbstractExternalModule
             if ($g['index'] !== $index) {
                 continue;
             }
-            $attr = \Files::getEdocContentsAttributes($g['edoc']);
+            $attr = \REDCap::getFile($g['edoc']);
             $contents = is_array($attr) ? (string)($attr[2] ?? '') : '';
             if ($contents === '') {
                 throw new UserFacingException('The boundary file for "' . $g['name'] . '" could not be read.');
@@ -646,7 +655,7 @@ class ChartStudioExternalModule extends AbstractExternalModule
             if ($l['id'] !== $id) {
                 continue;
             }
-            $attr = \Files::getEdocContentsAttributes((int)$l['edoc']);
+            $attr = \REDCap::getFile((int)$l['edoc']);
             $json = is_array($attr) ? json_decode((string)($attr[2] ?? ''), true) : null;
             if (!is_array($json)) {
                 throw new UserFacingException('The file for map layer "' . $l['name'] . '" could not be read.');
@@ -744,6 +753,7 @@ class ChartStudioExternalModule extends AbstractExternalModule
 
         $totalRows = $this->fetchRows($pid, $c, [], $scope['logic'], $scope, $cross);
         $total = count(array_unique(array_column($totalRows, $c->recordIdField)));
+        $this->logicProbe = $totalRows ? [$pid, (string)$totalRows[0][$c->recordIdField]] : null;
         unset($totalRows);
 
         $results = [];
@@ -985,7 +995,8 @@ class ChartStudioExternalModule extends AbstractExternalModule
             return null;
         }
         $prefix = $where !== '' ? "Step \"$where\": " : '';
-        if (class_exists('\LogicTester') && !\LogicTester::isValid($logic)) {
+        // REDCap::evaluateLogic() returns NULL when the logic is not syntactically valid (the probe record exists).
+        if ($this->logicProbe !== null && \REDCap::evaluateLogic($logic, $this->logicProbe[0], $this->logicProbe[1]) === null) {
             return $prefix . 'The filter logic is not valid REDCap logic. Check it in the chart settings.';
         }
         $eventNames = array_column($c->events, 'unique');

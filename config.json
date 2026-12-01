@@ -1,0 +1,101 @@
+{
+    "name": "ChArt Studio",
+    "namespace": "ChartStudio\\ChartStudioExternalModule",
+    "description": "ChArt Studio - Dashboard & Data Visualisation Builder. Build. Visualise. Discover. A configurable platform for building interactive dashboards and data visualisations within REDCap: 26 chart types, calculated fields, themes, maps with your own boundaries and points, and live, click-to-filter dashboards that respect data access groups and user rights.",
+    "documentation": "docs/manual.html",
+    "authors": [
+        {
+            "name": "Vincent Katunga-Phiri",
+            "email": "vincentkatungaphiri@gmail.com",
+            "institution": "Malawi Liverpool Wellcome Research Programme"
+        }
+    ],
+    "framework-version": 16,
+    "compatibility": {
+        "php-version-min": "8.0.0",
+        "php-version-max": "",
+        "redcap-version-min": "14.6.4",
+        "redcap-version-max": ""
+    },
+    "links": {
+        "project": [
+            {
+                "name": "ChArt Studio",
+                "key": "chart-studio",
+                "icon": "fas fa-chart-pie",
+                "url": "pages/dashboards.php",
+                "show-header-and-footer": true
+            }
+        ]
+    },
+    "auth-ajax-actions": [
+        "bootstrap",
+        "render",
+        "render-draft",
+        "save",
+        "delete",
+        "autogenerate",
+        "history",
+        "test-calc",
+        "geojson",
+        "layer-upload",
+        "layer-delete"
+    ],
+    "project-settings": [
+        {
+            "key": "viewer-access",
+            "name": "<b>Who can view dashboards?</b><br>Users with Project Design rights can always build and view dashboards.",
+            "type": "radio",
+            "choices": [
+                {
+                    "value": "all",
+                    "name": "All project users (each user only sees data from forms and data access groups they have access to)"
+                },
+                {
+                    "value": "design",
+                    "name": "Only users with Project Design rights"
+                }
+            ]
+        },
+        {
+            "key": "min-cell-size",
+            "name": "<b>Hide small counts</b><br>Counts below this number are hidden on every dashboard (for example 5). Leave blank to show all counts.",
+            "type": "text"
+        },
+        {
+            "key": "cache-seconds",
+            "name": "<b>Share results for (seconds)</b><br>When many people watch the same dashboard, identical results are reused for this long instead of re-reading the data each time. Leave blank for 10 seconds; 0 turns this off.",
+            "type": "text"
+        },
+        {
+            "key": "geo-maps",
+            "name": "<b>Map boundaries</b><br>Upload boundary files (GeoJSON, KML, KMZ or CSV) to colour areas on choropleth maps. You can also upload layers from Dashboard settings &gt; Map layers.",
+            "type": "sub_settings",
+            "repeatable": true,
+            "sub_settings": [
+                {
+                    "key": "geo-name",
+                    "name": "Name shown in the chart editor (e.g. Districts)",
+                    "type": "text"
+                },
+                {
+                    "key": "geo-file",
+                    "name": "Boundary file (GeoJSON, KML or KMZ)",
+                    "type": "file"
+                },
+                {
+                    "key": "geo-key",
+                    "name": "Property that holds each area's name (e.g. name or shapeName). Leave blank to detect it.",
+                    "type": "text"
+                }
+            ]
+        }
+    ],
+    "system-settings": [
+        {
+            "key": "allow-online-maps",
+            "name": "<b>Allow online street maps</b><br>Lets dashboards show street or satellite map tiles. Viewers' browsers then load map images from the internet (CARTO / OpenStreetMap). No project data is sent. Leave unticked if your institution does not allow this.",
+            "type": "checkbox"
+        }
+    ]
+}

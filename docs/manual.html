@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChArt Studio Documentation</title>
+<meta name="description" content="ChArt Studio - Dashboard & Data Visualisation Builder, a REDCap External Module. User documentation. Developed by Vincent Katunga-Phiri.">
+<link rel="icon" href="img/chart-studio-mark.svg" type="image/svg+xml">
+<style>
+:root {
+  --side-bg: #2f2c2c; --side-ink: #d6d3d0; --side-muted: #9a9591; --side-hover: #403c3c; --side-current: #fcfcfc;
+  --brand: #7a1f1f; --brand-ink: #ffffff;
+  --page: #fcfcfc; --ink: #404040; --ink-strong: #222222; --muted: #6b6b6b; --line: #e1e4e5;
+  --link: #2a6fb0; --link-visited: #7a4c9b; --code-bg: #f6f6f6; --code-ink: #b03a2e; --table-alt: #f3f6f6;
+  --note-bg: #e7f2fa; --note-bar: #6ab0de; --tip-bg: #dbfaf4; --tip-bar: #1a9a7e; --warn-bg: #ffedcc; --warn-bar: #e8a33d;
+  --try-bg: #f4f4f1; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --side-bg: #1b1a1a; --side-hover: #2a2828; --side-current: #2f2d2d;
+    --page: #1f1f1f; --ink: #d0d0d0; --ink-strong: #f0f0f0; --muted: #a0a0a0; --line: #3a3a3a;
+    --link: #7fb3e6; --link-visited: #b99ad6; --code-bg: #2a2a2a; --code-ink: #f0a39a; --table-alt: #262626;
+    --note-bg: #1d2c38; --tip-bg: #1a302b; --warn-bg: #3a2e1a; --try-bg: #262624; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --side-bg: #1b1a1a; --side-hover: #2a2828; --side-current: #2f2d2d;
+  --page: #1f1f1f; --ink: #d0d0d0; --ink-strong: #f0f0f0; --muted: #a0a0a0; --line: #3a3a3a;
+  --link: #7fb3e6; --link-visited: #b99ad6; --code-bg: #2a2a2a; --code-ink: #f0a39a; --table-alt: #262626;
+  --note-bg: #1d2c38; --tip-bg: #1a302b; --warn-bg: #3a2e1a; --try-bg: #262624; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 "Lato", "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h3, h4 { font-family: "Roboto Slab", Rockwell, "Rockwell Nova", Georgia, "Times New Roman", serif; color: var(--ink-strong); font-weight: 700; line-height: 1.25; }
+h1 { font-size: 30px; margin: 0 0 20px; }
+h2 { font-size: 23px; margin: 34px 0 12px; }
+h3 { font-size: 19px; margin: 26px 0 10px; }
+p { margin: 0 0 16px; }
+ul, ol { margin: 0 0 18px; padding-left: 26px; }
+li { margin: 4px 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:visited { color: var(--link-visited); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+code, kbd, pre, .mono { font-family: Consolas, "Cascadia Mono", Menlo, "Courier New", monospace; }
+code { font-size: 82%; color: var(--code-ink); background: var(--code-bg); border: 1px solid var(--line); padding: 1px 5px; white-space: nowrap; }
+pre { font-size: 13px; background: var(--code-bg); border: 1px solid var(--line); padding: 10px 12px; overflow-x: auto; margin: 0 0 18px; }
+.gui { font-weight: 700; color: var(--ink-strong); }
+.gui::before { content: "\201C"; font-weight: 400; color: var(--muted); }
+.gui::after { content: "\201D"; font-weight: 400; color: var(--muted); }
+.menu { font-weight: 700; color: var(--ink-strong); }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+
+/* ---------- Sidebar ---------- */
+.side { position: fixed; top: 0; bottom: 0; left: 0; width: 300px; background: var(--side-bg); color: var(--side-ink); display: flex; flex-direction: column; z-index: 20; }
+.side-head { background: var(--brand); color: var(--brand-ink); padding: 14px 16px 16px; text-align: center; }
+.side-head a.home { color: #fff; font: 700 21px/1.2 "Roboto Slab", Rockwell, Georgia, serif; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.side-head a.home img { width: 26px; height: 26px; background: #fff; border-radius: 4px; padding: 2px; }
+.side-head .ver { font-size: 13px; opacity: .8; margin: 2px 0 10px; }
+.side-head input { width: 100%; padding: 6px 12px; border-radius: 50px; border: 1px solid #5a1414; font-size: 14px; background: #fff; color: #222; }
+.side nav { flex: 1; overflow-y: auto; padding: 8px 0 20px; font-size: 14.5px; }
+.side .cap { color: #c9a35e; text-transform: uppercase; font-size: 12.5px; font-weight: 700; letter-spacing: .03em; padding: 0 18px; margin: 16px 0 4px; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side li { margin: 0; }
+.side a { display: block; color: var(--side-ink); padding: 5px 18px; line-height: 1.4; }
+.side a:visited { color: var(--side-ink); }
+.side a:hover { background: var(--side-hover); text-decoration: none; }
+.side li.current > a { background: var(--side-current); color: var(--ink-strong); font-weight: 700; border-top: 1px solid #c9c9c9; border-bottom: 1px solid #c9c9c9; }
+.side li.current ul { background: var(--side-current); padding: 2px 0 6px; }
+.side li.current ul a { color: var(--ink); padding-left: 34px; font-size: 13.5px; }
+.side li.current ul a:hover { background: color-mix(in srgb, var(--ink) 8%, var(--side-current)); }
+.side-foot { border-top: 1px solid #000; background: #1f1d1d; padding: 8px 16px; font-size: 13px; color: var(--side-muted); display: flex; gap: 12px; align-items: center; }
+.side-foot button { background: none; border: 0; color: var(--side-ink); font: inherit; cursor: pointer; padding: 2px 0; }
+.side-foot button:hover { text-decoration: underline; }
+.side-foot .grow { flex: 1; }
+
+/* ---------- Content ---------- */
+.mobile-bar { display: none; }
+.wrap { margin-left: 300px; min-height: 100vh; }
+.content { max-width: 860px; padding: 22px 40px 40px; }
+.crumbs { font-size: 14px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 24px; display: flex; gap: 6px; flex-wrap: wrap; }
+.crumbs .src { margin-left: auto; }
+.page { display: none; }
+.page.shown { display: block; }
+.subtitle { font-size: 17px; color: var(--muted); margin: -12px 0 22px; }
+figure { margin: 6px 0 22px; }
+figure a { display: block; border: 1px solid var(--line); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 14px; color: var(--muted); font-style: italic; margin-top: 6px; }
+figcaption b { font-style: normal; }
+
+/* Tables */
+table.doc { border-collapse: collapse; width: 100%; margin: 0 0 22px; font-size: 14.5px; border: 1px solid var(--line); }
+table.doc th, table.doc td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+table.doc th { background: var(--code-bg); color: var(--ink-strong); font-weight: 700; }
+table.doc tbody tr:nth-child(odd) td { background: var(--table-alt); }
+table.doc td:first-child { white-space: normal; }
+table.doc caption { caption-side: top; text-align: left; font-weight: 700; color: var(--ink-strong); padding-bottom: 6px; font-family: "Roboto Slab", Rockwell, Georgia, serif; }
+
+/* Admonitions */
+.admonition { background: var(--note-bg); margin: 0 0 22px; padding: 0 12px 1px; }
+.admonition > .title { display: block; background: var(--note-bar); color: #fff; font-weight: 700; margin: 0 -12px 10px; padding: 5px 12px; }
+.admonition > .title::before { content: "\2139"; display: inline-block; width: 1.2em; }
+.admonition p:last-child, .admonition ul:last-child { margin-bottom: 12px; }
+.admonition.tip { background: var(--tip-bg); }
+.admonition.tip > .title { background: var(--tip-bar); }
+.admonition.tip > .title::before { content: "\2714"; }
+.admonition.warning { background: var(--warn-bg); }
+.admonition.warning > .title { background: var(--warn-bar); }
+.admonition.warning > .title::before { content: "\26A0"; }
+
+/* Procedure steps */
+ol.procedure { counter-reset: step; list-style: none; padding-left: 0; }
+ol.procedure > li { counter-increment: step; position: relative; padding-left: 42px; margin: 0 0 22px; }
+ol.procedure > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border: 2px solid var(--brand); color: var(--brand); border-radius: 50%; text-align: center; font: 700 14px/24px "Roboto Slab", Georgia, serif; }
+:root[data-theme="dark"] ol.procedure > li::before { border-color: #e0695e; color: #e0695e; }
+ol.procedure > li > b:first-child { display: block; font-family: "Roboto Slab", Rockwell, Georgia, serif; color: var(--ink-strong); font-size: 17px; margin-bottom: 4px; }
+
+/* Try-it boxes */
+.tryit { background: var(--try-bg); border: 1px solid var(--line); border-left: 4px solid var(--brand); padding: 12px 14px; margin: 0 0 22px; }
+.tryit .label { font-weight: 700; color: var(--ink-strong); font-size: 14px; display: block; margin-bottom: 4px; }
+.tryit textarea, .tryit input { width: 100%; font: 14px Consolas, Menlo, monospace; padding: 6px 8px; border: 1px solid #b8b8b8; background: var(--page); color: var(--ink-strong); }
+.tryit textarea { min-height: 54px; resize: vertical; }
+.tryit .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tryit .examples { font-size: 13.5px; margin: 8px 0 10px; }
+.tryit .examples button { background: none; border: 0; color: var(--link); cursor: pointer; font: inherit; padding: 0; margin-right: 12px; }
+.tryit .examples button:hover { text-decoration: underline; }
+.vars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; margin: 4px 0 10px; font-size: 13.5px; }
+.vars label { display: flex; align-items: center; gap: 6px; }
+.vars label code { flex: none; }
+.vars input { padding: 2px 6px; }
+.result { font: 15px Consolas, Menlo, monospace; padding: 6px 10px; background: var(--page); border: 1px solid var(--line); }
+.result.err { color: #b3261e; font-family: inherit; }
+.bins { font: 14px Consolas, Menlo, monospace; margin-top: 8px; }
+.bins span { display: inline-block; border: 1px solid var(--line); background: var(--page); padding: 1px 8px; margin: 0 4px 4px 0; }
+.bins span.hit { background: var(--brand); color: #fff; border-color: var(--brand); }
+.filterbox { width: 100%; max-width: 360px; padding: 5px 10px; border: 1px solid #b8b8b8; font-size: 14px; margin: 0 0 12px; background: var(--page); color: var(--ink-strong); }
+.strip { display: inline-flex; height: 14px; width: 160px; vertical-align: middle; border: 1px solid var(--line); }
+.strip span { flex: 1; }
+.btn-plain { font: inherit; font-size: 14px; padding: 5px 12px; border: 1px solid #b8b8b8; background: var(--code-bg); color: var(--ink-strong); cursor: pointer; }
+.btn-plain:hover { background: var(--line); }
+
+/* Search results */
+.hits { list-style: none; padding: 0; }
+.hits li { margin: 0 0 18px; }
+.hits a { font-size: 17px; font-weight: 700; }
+.hits .ctx { font-size: 14px; color: var(--muted); }
+mark { background: #fff1a8; color: #222; padding: 0 1px; }
+
+/* Prev / next + footer */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pager a { border: 1px solid #c9c9c9; background: var(--code-bg); color: var(--ink-strong); padding: 6px 14px; font-size: 14px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.08); }
+.pager a:visited { color: var(--ink-strong); }
+.pager a:hover { background: var(--line); text-decoration: none; }
+.pager .next { margin-left: auto; }
+footer.legal { font-size: 13px; color: var(--muted); margin-top: 22px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .side { transform: translateX(-100%); transition: transform .2s; width: 85%; max-width: 320px; }
+  .side.open { transform: none; box-shadow: 0 0 0 100vmax rgba(0,0,0,.4); }
+  .wrap { margin-left: 0; }
+  .mobile-bar { display: flex; align-items: center; gap: 10px; background: var(--brand); color: #fff; padding: 8px 16px; position: sticky; top: 0; z-index: 10; }
+  .mobile-bar button { background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; font-size: 18px; padding: 2px 10px; cursor: pointer; }
+  .mobile-bar span { font: 700 17px "Roboto Slab", Georgia, serif; }
+  .content { padding: 18px 16px 32px; }
+  .crumbs .src { display: none; }
+  .tryit .row, .vars { grid-template-columns: 1fr; }
+  table.doc { display: block; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+@media print {
+  .side, .mobile-bar, .crumbs, .pager, .tryit, .filterbox { display: none !important; }
+  .wrap { margin: 0; }
+  .content { max-width: none; padding: 0; }
+  .page { display: block !important; break-before: page; }
+  #search-results { display: none !important; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button type="button" id="menuBtn" aria-label="Open navigation" aria-expanded="false">&#9776;</button>
+  <span>ChArt Studio</span>
+</div>
+
+<aside class="side" id="side" aria-label="Documentation navigation">
+  <div class="side-head">
+    <a class="home" href="#welcome"><img src="img/chart-studio-mark.svg" alt="">ChArt Studio</a>
+    <div class="ver">1.0.0</div>
+    <form id="searchForm" role="search"><input id="q" type="search" placeholder="Search docs" aria-label="Search the documentation"></form>
+  </div>
+  <nav id="nav"></nav>
+  <div class="side-foot">
+    <span>v: 1.0.0</span><span class="grow"></span>
+    <button type="button" id="themeBtn">Dark / light</button>
+    <button type="button" onclick="window.print()">Print all</button>
+  </div>
+</aside>
+
+<div class="wrap">
+<div class="content" id="content">
+  <div class="crumbs" id="crumbs"></div>
+
+  <!-- ================================================================== -->
+  <article class="page" id="welcome" data-group="Start here" data-title="Introduction">
+    <h1>ChArt Studio</h1>
+    <p class="subtitle">Dashboard &amp; Data Visualisation Builder &mdash; a REDCap External Module.</p>
+    <p>ChArt Studio is a configurable platform for building interactive dashboards and data visualisations within REDCap. It turns the data in a REDCap project into live charts without code, exports or other software. Charts are drawn with plotly.js and always show the project's current data.</p>
+    <p>This documentation is for <b>project designers</b> who build dashboards and for <b>project users</b> who read them. REDCap administrators should also read <a href="#getting-started">Installation and access</a> and <a href="#privacy">Privacy and access control</a>.</p>
+    <figure><a href="img/view-dashboard.jpg" target="_blank" rel="noopener"><img src="img/view-dashboard.jpg" alt="A ChArt Studio dashboard with number tiles, a gauge and a trend line"></a>
+      <figcaption>A dashboard in view mode.</figcaption></figure>
+    <h2 id="features">Features</h2>
+    <table class="doc">
+      <thead><tr><th>Area</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr><td>Charts</td><td>26 chart types: number tiles and gauges, bar, line, pie, scatter, tables, histogram, box and violin plots, heatmaps, treemap, Sankey, funnel, waterfall, population pyramid, timeline, radar, 3D, maps and more. See <a href="#catalogue">Chart types reference</a>.</td></tr>
+        <tr><td>Calculated fields</td><td>BMI, age groups, days between dates or regrouped answers, written in REDCap calculation syntax. Never saved to the project. See <a href="#calculated">Calculated fields</a>.</td></tr>
+        <tr><td>Interactivity</td><td>Click a bar or slice to filter every chart; viewer filters for data access group, event and date range; table view, CSV and PNG downloads.</td></tr>
+        <tr><td>Look</td><td>17 dashboard themes, 18 colour palettes or custom colours; per-chart themes; drag-to-resize layout.</td></tr>
+        <tr><td>Maps</td><td>Point, street and heat maps; shaded areas; your own KML, KMZ, GeoJSON and CSV layers.</td></tr>
+        <tr><td>Access control</td><td>Data access groups and form rights are enforced; only aggregated results leave the server; small counts can be hidden.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="contents">Contents</h2>
+    <div id="toc-list"></div>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="getting-started" data-group="Start here" data-title="Installation and access">
+    <h1>Installation and access</h1>
+    <h2 id="enable">Enabling the module</h2>
+    <ol>
+      <li>A REDCap administrator enables <b>ChArt Studio</b> in <span class="menu">Control Center &rsaquo; External Modules</span>.</li>
+      <li>In the project, open <span class="menu">External Modules</span> (left menu, under <i>Applications</i>) and click <span class="gui">Enable a module</span>, then choose <b>ChArt Studio</b>.</li>
+      <li>Optional: click <span class="gui">Configure</span> to set who can view dashboards, hide small counts, or add boundary files.</li>
+    </ol>
+    <h2 id="open">Opening ChArt Studio</h2>
+    <p>Click <span class="menu">ChArt Studio</span> in the project's left-hand menu, under <i>External Modules</i>. The <span class="gui">User manual</span> button inside ChArt Studio opens this documentation.</p>
+    <h2 id="roles">Who can do what</h2>
+    <table class="doc">
+      <thead><tr><th>User</th><th>Permissions</th></tr></thead>
+      <tbody>
+        <tr><td>Users with <b>Project Design</b> rights</td><td>Create, edit, theme, delete, import and export dashboards; add calculated fields and map layers.</td></tr>
+        <tr><td>Other project users</td><td>View dashboards and use their filters, if the project allows all users to view (see <a href="#privacy">Privacy and access control</a>).</td></tr>
+        <tr><td>Users in a data access group</td><td>Only ever see data from their own group.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="requirements">Requirements</h2>
+    <p>REDCap 14.6.4 or later (External Module framework 16) and PHP 8.0 or later. No R, Python or other server software is needed; plotly.js and the map outlines are included.</p>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="quick-start" data-group="Start here" data-title="Tutorial: your first dashboard">
+    <h1>Tutorial: your first dashboard</h1>
+    <p>This tutorial creates a dashboard, adds one chart, styles it and saves it. It takes about ten minutes. You need Project Design rights.</p>
+    <ol class="procedure">
+      <li><b>Create a dashboard</b>
+        <p>On the ChArt Studio page click <span class="gui">Create from my project</span> for a starter dashboard built from the data dictionary, or <span class="gui">Start blank</span>. If dashboards already exist, use the <span class="gui">&hellip;</span> menu &rsaquo; <b>New blank dashboard</b>.</p>
+        <div class="admonition tip"><span class="title">Tip</span><p>The starter dashboard is a good way to learn: open any of its charts to see how it was set up. <a href="#faq-auto">How it chooses fields</a> is explained in the FAQ.</p></div></li>
+      <li><b>Add a chart</b>
+        <p>In edit mode click <span class="gui">Add chart</span> and choose a chart type. If you are unsure which one, see <a href="#chart-finder">Choosing a chart</a>.</p>
+        <figure><a href="img/chart-types.jpg" target="_blank" rel="noopener"><img src="img/chart-types.jpg" alt="The chart type picker"></a><figcaption>The chart type picker. Types are grouped: Basic, Statistics, Part of a whole &amp; flow, Time &amp; specialised, Maps and REDCap.</figcaption></figure></li>
+      <li><b>Choose the data</b>
+        <p>On the <span class="gui">Data</span> tab choose the fields. Field lists only offer fields that suit the chart (for example only number fields for a histogram). Click a field box and type part of a label or variable name to find it. The live preview on the right updates as you go.</p>
+        <figure><a href="img/editor-data.jpg" target="_blank" rel="noopener"><img src="img/editor-data.jpg" alt="The chart editor Data tab with live preview"></a><figcaption>The Data tab and live preview.</figcaption></figure></li>
+      <li><b>Adjust the appearance</b>
+        <p>On the <span class="gui">Appearance</span> tab set the size, colours, legend, axis titles and an optional target line. On <span class="gui">Filter &amp; counting</span> you can limit the chart with REDCap logic such as <code>[consent] = "1"</code>. Click <span class="gui">Add to dashboard</span> (or <span class="gui">Apply</span> when editing an existing chart).</p>
+        <figure><a href="img/editor-appearance.jpg" target="_blank" rel="noopener"><img src="img/editor-appearance.jpg" alt="The Appearance tab"></a><figcaption>The Appearance tab.</figcaption></figure></li>
+      <li><b>Arrange and resize</b>
+        <p>In edit mode drag a chart by its header to move it. Drag its right edge to change the width, the bottom edge to change the height, or the corner for both.</p>
+        <figure><a href="img/edit-mode.jpg" target="_blank" rel="noopener"><img src="img/edit-mode.jpg" alt="Edit mode toolbar"></a><figcaption>Edit mode. Each chart has tools to edit, duplicate or remove it.</figcaption></figure></li>
+      <li><b>Choose a theme and save</b>
+        <p>Click <span class="gui">Theme</span> to choose the look of the whole dashboard, then <span class="gui">Save</span>. Nothing changes for viewers until you save.</p></li>
+    </ol>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="tour" data-group="User guide" data-title="The ChArt Studio screen">
+    <h1>The ChArt Studio screen</h1>
+    <p>ChArt Studio has two modes: <b>view mode</b>, for everyone with access, and <b>edit mode</b>, for designers.</p>
+    <h2 id="view-mode">View mode</h2>
+    <table class="doc">
+      <thead><tr><th>Control</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><span class="gui">Dashboard</span> list</td><td>Switch between the project's dashboards. Each dashboard has its own link that can be shared with project users.</td></tr>
+        <tr><td><span class="gui">User manual</span></td><td>Opens this documentation.</td></tr>
+        <tr><td><span class="gui">Present</span></td><td>Full-screen mode for wall screens and meetings.</td></tr>
+        <tr><td><span class="gui">Print / PDF</span></td><td>Print the dashboard or save it as a PDF.</td></tr>
+        <tr><td><span class="gui">Edit</span> and <span class="gui">&hellip;</span></td><td>Designers only: edit, create, duplicate, export, import or delete dashboards.</td></tr>
+        <tr><td>Filter bar</td><td>Data access group, event and date range filters (when enabled), active click filters, the number of records in view, and <span class="gui">Refresh</span>.</td></tr>
+        <tr><td>Chart tools</td><td>Shown when you point at a chart: <b>Full screen</b>, <b>Show as table</b>, <b>Download CSV</b>. Point at the plot itself for a <b>PNG download</b>.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="edit-mode">Edit mode</h2>
+    <table class="doc">
+      <thead><tr><th>Button</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><span class="gui">Add chart</span></td><td>Opens the chart type picker and the chart editor.</td></tr>
+        <tr><td><span class="gui">Theme</span></td><td>Dashboard theme and colours. See <a href="#themes">Themes and colours</a>.</td></tr>
+        <tr><td><span class="gui">Settings</span></td><td>Title, description, refreshing, viewer filters and map layers.</td></tr>
+        <tr><td><span class="gui">Calculated fields</span></td><td>New values worked out from project fields. See <a href="#calculated">Calculated fields</a>.</td></tr>
+        <tr><td><span class="gui">History</span></td><td>Open any of the last 10 saved versions.</td></tr>
+        <tr><td><span class="gui">Cancel</span> / <span class="gui">Save</span></td><td>Discard or publish your changes. Cancel asks before discarding unsaved work.</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="chart-finder" data-group="User guide" data-title="Choosing a chart">
+    <h1>Choosing a chart</h1>
+    <p>Start from what you want the reader to see. The first chart in each row is usually the best place to start.</p>
+    <table class="doc" id="finderTable">
+      <thead><tr><th>To show&hellip;</th><th>For example</th><th>Use</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>Each chart type, with the fields it needs, is described in the <a href="#catalogue">Chart types reference</a>.</p>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="catalogue" data-group="User guide" data-title="Chart types reference">
+    <h1>Chart types reference</h1>
+    <p>All 26 chart types, grouped as in the <span class="gui">Add chart</span> picker.</p>
+    <input class="filterbox" id="catFilter" type="search" placeholder="Filter this table (e.g. map, age, trend)" aria-label="Filter the chart types table">
+    <div id="catTables"></div>
+    <figure><a href="img/view-statistics.jpg" target="_blank" rel="noopener"><img src="img/view-statistics.jpg" alt="Statistics dashboard"></a><figcaption>Statistics charts: overlaid histograms, box and violin plots, 2D density and scatter matrix.</figcaption></figure>
+    <figure><a href="img/view-flows.jpg" target="_blank" rel="noopener"><img src="img/view-flows.jpg" alt="Treemap, sunburst and Sankey on a dark theme"></a><figcaption>Part-of-a-whole and flow charts on the Midnight theme.</figcaption></figure>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="chart-settings" data-group="User guide" data-title="Chart settings">
+    <h1>Chart settings</h1>
+    <p>The chart editor has three tabs: <span class="gui">Data</span>, <span class="gui">Appearance</span> and <span class="gui">Filter &amp; counting</span>. The settings column scrolls on its own so the live preview stays in view.</p>
+    <h2 id="data-tab">Data</h2>
+    <dl>
+      <dt><b>Finding a field</b></dt>
+      <dd><p>Click a field box and type: the list narrows to fields whose label or variable name contains the text (for example <code>weight</code> or <code>bw</code>). Use the arrow keys and <kbd>Enter</kbd>, or click. <kbd>Esc</kbd> closes the list.</p></dd>
+      <dt><b>Categories, groups and colour by</b></dt>
+      <dd><p>Choice fields (radio, drop-down, yes/no), checkboxes and calculated groups. Number fields can be grouped into equal ranges by setting the <b>range width</b> (for example 10 for 0&ndash;9, 10&ndash;19&hellip;).</p></dd>
+      <dt><b>Values</b></dt>
+      <dd><p>Number of records, percentage, or the average, median or total of a number field. Averages can show error bars (SD, SE or 95% CI).</p></dd>
+      <dt><b>Over time</b></dt>
+      <dd><p>A date field grouped by day, week, month, quarter or year, with an optional running total or moving average.</p></dd>
+    </dl>
+    <h2 id="appearance-tab">Appearance</h2>
+    <ul>
+      <li><b>Chart theme and colours</b> &mdash; follow the dashboard, or give this chart its own.</li>
+      <li><b>Size</b> &mdash; width (&frac14; to full) and height (XS to XL), or drag the chart's edges in edit mode.</li>
+      <li><b>Card</b> &mdash; card, tinted, accent line or no card; background colour; title alignment.</li>
+      <li><b>Labels and axes</b> &mdash; value labels, legend position, axis titles and range, logarithmic scale, decimals, units.</li>
+      <li><b>Target line</b> &mdash; a dashed reference line, such as a recruitment target or clinical threshold.</li>
+    </ul>
+    <h2 id="filter-tab">Filter &amp; counting</h2>
+    <figure><a href="img/editor-filter.jpg" target="_blank" rel="noopener"><img src="img/editor-filter.jpg" alt="Filter and counting tab"></a><figcaption>The Filter &amp; counting tab.</figcaption></figure>
+    <dl>
+      <dt><b>Only include records where</b></dt>
+      <dd><p>REDCap logic, as used in report filters: <code>[age] &gt;= 18 and [sex] = "2"</code>. Invalid logic is reported on the chart.</p></dd>
+      <dt><b>Count</b></dt>
+      <dd><p><b>Records</b> counts each record (participant) once, however many events or repeat instances it has. <b>Entries</b> counts every event row and every repeat instance. For example, 420 mothers with 967 clinic visits are 420 records but 967 entries. Use entries for &ldquo;how many visits&rdquo; and records for &ldquo;how many people&rdquo;.</p></dd>
+      <dt><b>Other options</b></dt>
+      <dd><p>Hide categories with no records; for free-text fields, show the 5&ndash;50 most common values.</p></dd>
+    </dl>
+    <div class="admonition note"><span class="title">Note</span><p>For a number tile showing a percentage, choose <i>Percentage meeting a condition</i> and put the condition in the filter, for example <code>[consent] = "1"</code>. The tile shows the percentage of all records in view.</p></div>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="calculated" data-group="User guide" data-title="Calculated fields">
+    <h1>Calculated fields</h1>
+    <p>Calculated fields are new values worked out from project fields &mdash; BMI, age groups, days between dates &mdash; that can be used in any chart. They appear in every field list under <b>Calculated</b>. Nothing is saved to the project.</p>
+    <p>In edit mode click <span class="gui">Calculated fields</span> and add one of three kinds. The <span class="gui">Test</span> button shows how many records get a value and a summary of the results.</p>
+    <div class="admonition note"><span class="title">Note</span><p>Formulas use <b>REDCap calculated-field syntax</b> &mdash; the same <code>[field]</code>, <code>if()</code>, <code>datediff()</code> and <code>round()</code> used in the Online Designer. They are not XPath/ODK expressions. ChArt Studio evaluates them itself with a built-in parser (no code is executed) each time the dashboard loads, so they never change project data and do not depend on REDCap's stored calculated fields or Data Quality rule H.</p></div>
+    <figure><a href="img/calculated-fields.jpg" target="_blank" rel="noopener"><img src="img/calculated-fields.jpg" alt="Calculated fields tab"></a><figcaption>The Calculated fields tab.</figcaption></figure>
+
+    <h2 id="formula">Formula</h2>
+    <table class="doc">
+      <thead><tr><th>Element</th><th>Syntax</th></tr></thead>
+      <tbody>
+        <tr><td>Fields and checkbox options</td><td><code>[age]</code>, <code>[symptoms(1)]</code> (1 if ticked, otherwise 0)</td></tr>
+        <tr><td>Arithmetic</td><td><code>+ - * / ^ %</code> and brackets</td></tr>
+        <tr><td>Comparison and logic</td><td><code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code>, <code>and</code>, <code>or</code>, <code>not</code></td></tr>
+        <tr><td>Conditions</td><td><code>if([age] &gt;= 65, 1, 0)</code></td></tr>
+        <tr><td>Rounding and maths</td><td><code>round(x, 1)</code>, <code>roundup</code>, <code>rounddown</code>, <code>abs</code>, <code>sqrt</code>, <code>floor</code>, <code>ceil</code>, <code>exp</code>, <code>ln</code>, <code>log</code>, <code>log10</code></td></tr>
+        <tr><td>Several values</td><td><code>mean(a, b, c)</code>, <code>sum</code>, <code>min</code>, <code>max</code> (blanks are skipped)</td></tr>
+        <tr><td>Dates</td><td><code>datediff([dob], "today", "y")</code> (units y, M, d, h, m, s), <code>year</code>, <code>month</code>, <code>day</code>, <code>weekday</code></td></tr>
+        <tr><td>Blanks</td><td><code>isblank([x])</code>, <code>isnumber([x])</code></td></tr>
+      </tbody>
+    </table>
+    <div class="tryit">
+      <label class="label" for="fx">Try a formula</label>
+      <textarea id="fx" spellcheck="false">round([weight] / ([height]/100)^2, 1)</textarea>
+      <div class="examples" id="fxExamples">Examples: </div>
+      <span class="label">Sample values for one record</span>
+      <div class="vars" id="fxVars"></div>
+      <div class="result" id="fxOut" aria-live="polite"></div>
+    </div>
+    <div class="admonition warning"><span class="title">Warning</span><p>A formula is evaluated for one record (and one event) at a time. If a value it needs is blank, the result is blank. Calculated fields can be used in charts and click filters, but not inside REDCap filter logic.</p></div>
+
+    <h2 id="ranges">Number ranges</h2>
+    <p>Turns a number into categories using cut points. Optional labels replace the automatic ones, for example <code>18-29, 30-44, 45-59, 60+</code> (one more label than cut points).</p>
+    <div class="tryit">
+      <div class="row">
+        <div><label class="label" for="binCuts">Cut points</label><input id="binCuts" value="30, 45, 60"></div>
+        <div><label class="label" for="binVal">Test value</label><input id="binVal" value="52"></div>
+      </div>
+      <div class="bins" id="binList" aria-live="polite"></div>
+    </div>
+
+    <h2 id="regroup">Regroup categories</h2>
+    <p>Merges choices into new groups, for example <i>Recovered</i> + <i>Improving</i> = <b>Good outcome</b>. Also works with free text, which is useful for cleaning answers such as &ldquo;farmer&rdquo;, &ldquo;Farmer&rdquo; and &ldquo;FARMER&rdquo; (matching ignores capitals). Values not in a group can become &ldquo;Other&rdquo; or be left out.</p>
+
+    <h2 id="sharing-calcs">Sharing calculated fields between dashboards</h2>
+    <p>Each calculated field has an <span class="gui">Available in</span> setting:</p>
+    <table class="doc">
+      <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Only this dashboard</td><td>Default.</td></tr>
+        <tr><td>All dashboards in this project</td><td>The field appears in every dashboard, including new ones, and is marked <b>Shared</b>.</td></tr>
+        <tr><td>This and chosen dashboards</td><td>Tick the dashboards that should have it.</td></tr>
+      </tbody>
+    </table>
+    <p>Changes to a shared field, or its removal, reach the other dashboards when you click <span class="gui">Save</span>. Shared fields are evaluated first, so they can only use project fields and other shared fields. Removing a field asks for confirmation and lists the charts that use it.</p>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="interactivity" data-group="User guide" data-title="Filters and interactivity">
+    <h1>Filters and interactivity</h1>
+    <figure><a href="img/cross-filter.jpg" target="_blank" rel="noopener"><img src="img/cross-filter.jpg" alt="A click filter chip with the dashboard filtered"></a><figcaption>After clicking the &ldquo;Respiratory infection&rdquo; bar every chart shows only those 75 records. Click &times; on the chip to remove the filter.</figcaption></figure>
+    <h2 id="click-filter">Click to filter</h2>
+    <p>Click a bar, slice, heatmap cell, treemap tile, table row or map area to filter every chart. Click it again to remove the filter. Several click filters combine. Click filters keep whole records, so clicking a Month 3 bar also filters charts of other events to those participants.</p>
+    <h2 id="viewer-filters">Viewer filters</h2>
+    <p>In <span class="menu">Edit &rsaquo; Settings</span>, turn on filters for data access group and event. Under <b>Date range filter</b> ChArt Studio lists the date fields found in the project (text fields with date validation); tick one or more. When more than one is ticked, viewers choose which date to filter by.</p>
+    <h2 id="refresh">Refreshing</h2>
+    <p>The <span class="gui">Refresh</span> button above the charts always reloads the latest data. Under <span class="menu">Settings &rsaquo; Refreshing the data</span> choose <i>Refresh button only</i>, or <i>Refresh button + automatically</i> every 30 seconds to 15 minutes. A green dot shows that automatic refresh is on.</p>
+    <h2 id="explore">Exploring and exporting</h2>
+    <ul>
+      <li>Point at a chart for exact values; click legend items to hide or show series; zoom into time series, scatter plots and maps.</li>
+      <li>Every chart can be shown as a table, downloaded as CSV, or saved as a PNG image.</li>
+    </ul>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="themes" data-group="Appearance" data-title="Themes and colours">
+    <h1>Themes and colours</h1>
+    <p>Choose a theme for the whole dashboard, then give individual charts their own look if needed.</p>
+    <figure><a href="img/theme-gallery.jpg" target="_blank" rel="noopener"><img src="img/theme-gallery.jpg" alt="Theme gallery"></a><figcaption><b>Edit &rsaquo; Theme</b>. Each theme has its own page, card, header and chart colours.</figcaption></figure>
+    <h2 id="dashboard-theme">Dashboard theme</h2>
+    <p>Clean, REDCap classic, Navy, Slate, Paper, Ocean, Sunset, Forest, Pastel, Grey panel (ggplot-style), Soft grid (seaborn-style), Minimal white, Presentation (large text), High contrast, Midnight and Dark. After choosing a theme you can fine-tune the page background (with optional gradient), chart background, header and accent colours, corners, shadows, borders, spacing, font and title size.</p>
+    <h2 id="chart-theme">Chart theme</h2>
+    <p>In a chart's <span class="gui">Appearance</span> tab. Leave it on <i>Same as dashboard</i> to follow the dashboard.</p>
+    <h2 id="palettes">Colour palettes</h2>
+    <p>Palettes marked <b>checked</b> keep neighbouring colours distinguishable for people with common colour-vision differences. The others are suitable for style; legends and table view help everyone read them. You can also choose <b>Custom</b> and pick up to 8 colours; choose colours that differ in lightness as well as hue.</p>
+    <table class="doc" id="palTable"><thead><tr><th>Palette</th><th>Colours</th><th>Colour-blind check</th></tr></thead><tbody></tbody></table>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="layout" data-group="Appearance" data-title="Layout and resizing">
+    <h1>Layout and resizing</h1>
+    <p>Dashboards use a 12-column grid that adapts to tablets and phones.</p>
+    <table class="doc">
+      <thead><tr><th>Task</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Move a chart</td><td>In edit mode, drag the chart by its header (the &#8942;&#8942; handle) and drop it before or after another chart.</td></tr>
+        <tr><td>Resize by dragging</td><td>Drag the right edge (width snaps to the grid), the bottom edge (height in 10-pixel steps) or the corner (both). A badge shows the size while you drag.</td></tr>
+        <tr><td>Resize precisely</td><td>In the chart's Appearance tab choose width &frac14;, &frac13;, &frac12;, &frac23;, &frac34; or full, and height XS to XL.</td></tr>
+        <tr><td>Headings and notes</td><td>Add a <b>Text / heading</b> chart. Use <code># Heading</code>, <code>- bullet</code> and <code>**bold**</code>. Set its card to <i>No card</i> for a plain section title.</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="maps" data-group="Appearance" data-title="Maps and map layers">
+    <h1>Maps and map layers</h1>
+    <figure><a href="img/view-maps.jpg" target="_blank" rel="noopener"><img src="img/view-maps.jpg" alt="Maps with participants, a district boundary and health facilities"></a><figcaption>Participants on a street map with an uploaded Blantyre boundary (KML) and health facilities (CSV).</figcaption></figure>
+    <h2 id="point-maps">Point and density maps</h2>
+    <p>Choose a latitude and a longitude field. Nearby records are combined into one circle; the <b>location detail</b> setting (about 100 km, 10 km or 1 km) controls how much &mdash; coarser is safer for privacy.</p>
+    <table class="doc">
+      <thead><tr><th>Map style</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Bubbles on outline map</td><td>Works offline.</td></tr>
+        <tr><td>Bubbles on street map</td><td>Loads map images from CARTO/OpenStreetMap; must be allowed by the REDCap administrator (<i>Allow online street maps</i>).</td></tr>
+        <tr><td>Heat map on street map</td><td>As above.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="choropleth">Choropleth (shaded areas)</h2>
+    <p>Shades world countries, continents, US states or your own boundaries by number of records or the average of a number field. Choose an area field whose labels (or codes) match the area names in the boundary file, and the property that holds those names.</p>
+    <h2 id="layers">Uploading map layers</h2>
+    <p>In <span class="menu">Edit &rsaquo; Settings &rsaquo; Map layers</span>, give the layer a name, choose the file and click <span class="gui">Upload layer</span>. Layers can be used on any dashboard in the project.</p>
+    <figure><a href="img/map-layers.jpg" target="_blank" rel="noopener"><img src="img/map-layers.jpg" alt="Map layers tab"></a><figcaption>The Map layers tab.</figcaption></figure>
+    <table class="doc">
+      <thead><tr><th>File type</th><th>Contents kept</th></tr></thead>
+      <tbody>
+        <tr><td>KML / KMZ (Google Earth, QGIS)</td><td>Points, lines and areas, with names, descriptions and extended data.</td></tr>
+        <tr><td>GeoJSON</td><td>Any FeatureCollection with its properties.</td></tr>
+        <tr><td>CSV</td><td>One point per row. Needs latitude and longitude columns (<code>latitude</code>/<code>lat</code>/<code>y</code> and <code>longitude</code>/<code>lon</code>/<code>lng</code>/<code>x</code>). Other columns appear on hover. Comma, semicolon and tab separators work.</td></tr>
+      </tbody>
+    </table>
+    <p>Limits: 30 layers per project, 20 MB and 25,000 features per file. <button type="button" class="btn-plain" id="csvTemplate">Download a CSV template</button></p>
+    <h2 id="layer-style">Styling layers</h2>
+    <p>In a map chart, tick the layer under <b>Map layers on top</b>. Its <span class="gui">Style</span> panel opens:</p>
+    <table class="doc">
+      <thead><tr><th>Section</th><th>Options</th></tr></thead>
+      <tbody>
+        <tr><td>Points</td><td>Icon (diamond, circle, square, triangles, star, cross, X, hexagon, pentagon or open shapes), size, opacity, fill colour, border colour, border thickness (0 = none), names next to points.</td></tr>
+        <tr><td>Boundary line</td><td>Line colour, thickness (0 hides the outline), solid/dashed/dotted, opacity.</td></tr>
+        <tr><td>Area fill</td><td>Fill on/off, fill colour and fill opacity. Choosing a fill colour or opacity turns the fill on; until a colour is chosen the fill follows the line colour.</td></tr>
+      </tbody>
+    </table>
+    <p>Click <span class="gui">Apply</span> and then <span class="gui">Save</span> to keep the styles. Icons, icon borders and dashed lines show exactly on the outline map; on street and heat maps points are circles (with your fill, border, size and opacity) and lines are solid. A map can also show only layers, with no project data.</p>
+    <div class="admonition warning"><span class="title">Warning</span><p>Layers are visible to everyone who can view dashboards. Do not upload confidential locations such as participants' homes.</p></div>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="sharing" data-group="Administration" data-title="Sharing, versions and reuse">
+    <h1>Sharing, versions and reuse</h1>
+    <table class="doc">
+      <thead><tr><th>Task</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Link to a dashboard</td><td>Each dashboard has its own address ending <code>#dashboard=&hellip;</code>; share it with project users.</td></tr>
+        <tr><td>Restore an earlier version</td><td>Every save keeps the previous version (up to 10). <span class="menu">Edit &rsaquo; History &rsaquo; Open in editor</span>, then <span class="gui">Save</span>.</td></tr>
+        <tr><td>Two people editing</td><td>If someone saved after you started editing, ChArt Studio asks before replacing their changes.</td></tr>
+        <tr><td>Export / import</td><td><span class="menu">&hellip; &rsaquo; Export definition (JSON)</span> saves the design (not data). Import it in another project with the same field names.</td></tr>
+        <tr><td>Duplicate</td><td>Copy a dashboard to try a different version.</td></tr>
+        <tr><td>Delete</td><td><span class="menu">&hellip; &rsaquo; Delete this dashboard</span>. You must type <code>DELETE</code> to confirm; version history is removed too.</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="privacy" data-group="Administration" data-title="Privacy and access control">
+    <h1>Privacy and access control</h1>
+    <table class="doc">
+      <thead><tr><th>Control</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>Who can view</td><td>Project module setting: all project users, or only users with Project Design rights.</td></tr>
+        <tr><td>Data access groups</td><td>Users in a group only ever see their group's data, whatever filters they choose.</td></tr>
+        <tr><td>Form rights</td><td>A chart using a form the user cannot view shows a lock message instead of data.</td></tr>
+        <tr><td>Aggregates only</td><td>Charts receive counts and statistics, never record IDs. Point charts (scatter, violin, scatter matrix, parallel coordinates) receive anonymous values, sampled for large projects.</td></tr>
+        <tr><td>Hide small counts</td><td>Project module setting; for example 5 hides any count from 1 to 4 on every chart (shown as &ldquo;&lt;5&rdquo;). Map locations with fewer records are left out.</td></tr>
+        <tr><td>Identifiers</td><td>Free-text fields marked as identifiers cannot be listed on a dashboard.</td></tr>
+        <tr><td>Shared results</td><td>Identical results can be shared between viewers for a few seconds (project setting, default 10) to reduce load. The Refresh button always fetches fresh data.</td></tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="faq" data-group="Help" data-title="FAQ and troubleshooting">
+    <h1>FAQ and troubleshooting</h1>
+    <h3 id="faq-edit">I can't see the Edit button.</h3>
+    <p>Editing needs Project Design rights. Ask a project designer or your REDCap administrator.</p>
+    <h3 id="faq-field">A chart says &ldquo;The field &hellip; no longer exists&rdquo;.</h3>
+    <p>The field was renamed or deleted in the project. Edit the chart and choose another field.</p>
+    <h3 id="faq-logic">A chart says the filter logic is not valid.</h3>
+    <p>Check the logic in the chart's Filter &amp; counting tab. It uses REDCap report-filter syntax, for example <code>[sex] = "1" and [age] &gt;= 18</code>. Calculated fields cannot be used in filter logic; click a bar to filter by them instead.</p>
+    <h3 id="faq-small">Some numbers show as &ldquo;&lt;5&rdquo;.</h3>
+    <p>Small counts are hidden for privacy. The threshold is a project module setting.</p>
+    <h3 id="faq-blank">My choropleth areas are blank.</h3>
+    <p>Area names must match exactly. Compare the area field's choice labels (or codes) with the boundary file, and choose the right property under <b>Area names are in property</b>.</p>
+    <h3 id="faq-street">The street map or heat map shows an outline map instead.</h3>
+    <p>Online maps are switched off on this server. Ask your REDCap administrator to tick <b>Allow online street maps</b> in the module's system settings.</p>
+    <h3 id="faq-numbers">The numbers don't match my report.</h3>
+    <p>Check the chart's filter, the dashboard filters and click filters (shown as chips), and whether the chart counts records or entries.</p>
+    <h3 id="faq-auto">How does &ldquo;Create from my project&rdquo; decide what to show?</h3>
+    <p>It reads the project's data dictionary (field types, choices, validation, forms, events and data access groups) &mdash; never the data values &mdash; and adds:</p>
+    <ul>
+      <li>a record count, and the percentage of records with the first form marked Complete;</li>
+      <li>medians of up to two number fields (preferring names such as age, weight or score);</li>
+      <li>records over time from the most enrolment-like date field (not birth dates), and up to five date fields for the date filter;</li>
+      <li>records by data access group and by event (longitudinal projects);</li>
+      <li>up to six choice and checkbox fields (donut for 2&ndash;4 choices, bars otherwise), histograms of two number fields, and form status.</li>
+    </ul>
+    <p>It works with any field naming but produces fewer charts when the project has no date-validated fields, answers are free text rather than choice fields, or you cannot view some forms. It cannot break; at worst it makes fewer charts.</p>
+    <h3 id="faq-linking">How does a dashboard link data from different forms, events and repeating instruments?</h3>
+    <p>By record ID, like a REDCap report export. For each chart ChArt Studio requests only the fields that chart needs, for the records in view, and receives one row per record per event (and per repeat instance).</p>
+    <ul>
+      <li><b>Fields on the same row are paired</b> &mdash; for example delivery mode by HIV status when both are collected at enrolment, or visit reason by admission within one clinic visit instance.</li>
+      <li><b>Fields from different events are not paired row by row.</b> To compare across events, filter with REDCap event syntax, which applies to the whole record: <code>[enrolment_arm_1][hiv_status] = "2"</code> on a Month 3 chart shows Month 3 results for HIV-positive mothers only. Funnel and waterfall steps work the same way.</li>
+      <li><b>Click filters</b> keep whole records.</li>
+      <li><b>Records</b> count each participant once; <b>entries</b> count every row.</li>
+    </ul>
+    <h3 id="faq-entries">What do Records and Entries mean?</h3>
+    <p><b>Records</b> are participants, each counted once. <b>Entries</b> are rows: every event and every repeat instance. A mother with three clinic visits is one record and three entries.</p>
+    <h3 id="faq-speed">Does a dashboard slow down REDCap?</h3>
+    <p>Charts load only the fields they need. When many people watch the same dashboard, identical results are shared for a few seconds instead of each viewer re-reading the data.</p>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="about" data-group="Help" data-title="About and licence">
+    <h1>About and licence</h1>
+    <p><b>ChArt Studio</b> &mdash; Dashboard &amp; Data Visualisation Builder. <i>Build. Visualise. Discover.</i></p>
+    <table class="doc">
+      <tbody>
+        <tr><th scope="row">Developer and copyright holder</th><td>Vincent Katunga-Phiri</td></tr>
+        <tr><th scope="row">Affiliation</th><td>Malawi Liverpool Wellcome Research Programme (affiliation only; the institution does not own the module)</td></tr>
+        <tr><th scope="row">Version</th><td>1.0.0</td></tr>
+        <tr><th scope="row">Module directory</th><td><code>chart_studio_v1.0.0</code></td></tr>
+        <tr><th scope="row">Class</th><td><code>ChartStudioExternalModule</code> (namespace <code>ChartStudio\ChartStudioExternalModule</code>)</td></tr>
+        <tr><th scope="row">Requires</th><td>REDCap 14.6.4+ (framework 16), PHP 8.0+</td></tr>
+        <tr><th scope="row">Licence</th><td>MIT. &copy; 2026 Vincent Katunga-Phiri.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="third-party">Third-party components</h2>
+    <ul>
+      <li><b>plotly.js</b> 2.35.2 &mdash; MIT licence.</li>
+      <li>Map outlines from <b>Natural Earth</b> (public domain), as distributed with plotly.js.</li>
+      <li>REDCap is developed by Vanderbilt University. ChArt Studio is an independent External Module.</li>
+    </ul>
+  </article>
+
+  <!-- ================================================================== -->
+  <article class="page" id="search-results" data-group="" data-title="Search results">
+    <h1>Search results</h1>
+    <p id="hitCount"></p>
+    <ul class="hits" id="hits"></ul>
+  </article>
+
+  <div class="pager" id="pager"></div>
+  <footer class="legal">&copy; 2026 Vincent Katunga-Phiri. ChArt Studio 1.0.0, MIT licence.</footer>
+</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- Theme ---------- */
+  var saved = store('cs-docs-theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+  $('#themeBtn').addEventListener('click', function () {
+    var dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+    store('cs-docs-theme', document.documentElement.dataset.theme);
+  });
+
+  /* ---------- Pages, navigation, breadcrumbs, pager ---------- */
+  var pages = $$('article.page').filter(function (p) { return p.id !== 'search-results'; });
+  var byId = {};
+  pages.forEach(function (p) { byId[p.id] = p; });
+  // anchors inside a page (h2/h3 ids) map to their page
+  var anchorPage = {};
+  pages.forEach(function (p) { $$('[id]', p).forEach(function (el) { anchorPage[el.id] = p.id; }); });
+
+  function buildNav() {
+    var nav = $('#nav'), html = '', group = '';
+    pages.forEach(function (p) {
+      if (p.dataset.group !== group) { if (group) html += '</ul>'; group = p.dataset.group; html += '<p class="cap">' + group + '</p><ul>'; }
+      var subs = $$('h2[id]', p).map(function (h) { return '<li><a href="#' + h.id + '">' + esc(h.textContent) + '</a></li>'; }).join('');
+      html += '<li data-page="' + p.id + '"><a href="#' + p.id + '">' + p.dataset.title + '</a>' + (subs ? '<ul hidden>' + subs + '</ul>' : '') + '</li>';
+    });
+    nav.innerHTML = html + '</ul>';
+    // Contents list on the introduction page
+    var toc = '', g2 = '';
+    pages.forEach(function (p) {
+      if (p.id === 'welcome') return;
+      if (p.dataset.group !== g2) { if (g2) toc += '</ul>'; g2 = p.dataset.group; toc += '<p style="margin:12px 0 4px"><b>' + g2 + '</b></p><ul>'; }
+      toc += '<li><a href="#' + p.id + '">' + p.dataset.title + '</a></li>';
+    });
+    $('#toc-list').innerHTML = toc + '</ul>';
+  }
+  buildNav();
+
+  var current = null;
+  function show(pageId, anchor, term) {
+    var target = byId[pageId] || $('#search-results');
+    $$('article.page').forEach(function (p) { p.classList.toggle('shown', p === target); });
+    $$('#nav li[data-page]').forEach(function (li) {
+      var on = li.dataset.page === pageId;
+      li.classList.toggle('current', on);
+      var sub = $('ul', li); if (sub) sub.hidden = !on;
+    });
+    current = pageId;
+    var title = target.dataset.title;
+    $('#crumbs').innerHTML = '<a href="#welcome">Docs</a> &raquo; ' + (target.dataset.group ? esc(target.dataset.group) + ' &raquo; ' : '') + '<span>' + title + '</span>' +
+      '<span class="src">ChArt Studio 1.0.0</span>';
+    document.title = (pageId === 'welcome' ? '' : title.replace(/&amp;/g, '&') + ' — ') + 'ChArt Studio Documentation';
+    var i = pages.indexOf(byId[pageId]);
+    var prev = i > 0 ? pages[i - 1] : null, next = i >= 0 && i < pages.length - 1 ? pages[i + 1] : null;
+    $('#pager').innerHTML = (prev ? '<a class="prev" href="#' + prev.id + '">&laquo; ' + prev.dataset.title + '</a>' : '') + (next ? '<a class="next" href="#' + next.id + '">' + next.dataset.title + ' &raquo;</a>' : '');
+    $('#pager').style.display = byId[pageId] ? '' : 'none';
+    clearMarks();
+    if (term) markTerm(target, term);
+    var el = anchor && document.getElementById(anchor);
+    if (el && el !== target) el.scrollIntoView(); else window.scrollTo(0, 0);
+    $('#side').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  }
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return show('welcome');
+    var parts = h.split('?q=');
+    var id = parts[0], term = parts[1] || '';
+    if (byId[id]) return show(id, null, term);
+    if (anchorPage[id]) return show(anchorPage[id], id, term);
+    show('welcome');
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- Search ---------- */
+  function clearMarks() { $$('mark.hl').forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); }); }
+  function markTerm(root, term) {
+    var t = term.toLowerCase(), first = null;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var i = n.nodeValue.toLowerCase().indexOf(t);
+      if (i < 0 || n.parentNode.closest('script, textarea, .tryit')) return;
+      var after = n.splitText(i); after.splitText(term.length);
+      var m = document.createElement('mark'); m.className = 'hl'; m.textContent = after.nodeValue;
+      after.replaceWith(m); if (!first) first = m;
+    });
+    if (first) setTimeout(function () { first.scrollIntoView({ block: 'center' }); }, 0);
+  }
+  function search(q) {
+    q = q.trim();
+    if (!q) return;
+    var t = q.toLowerCase(), out = [];
+    pages.forEach(function (p) {
+      var text = p.textContent.replace(/\s+/g, ' ');
+      var low = text.toLowerCase(), i = low.indexOf(t), n = 0, at = i;
+      while (at >= 0) { n++; at = low.indexOf(t, at + t.length); }
+      if (i >= 0) out.push({ p: p, n: n + (p.dataset.title.toLowerCase().indexOf(t) >= 0 ? 10 : 0), ctx: text.slice(Math.max(0, i - 70), i + t.length + 90) });
+    });
+    out.sort(function (a, b) { return b.n - a.n; });
+    $('#hitCount').textContent = out.length ? 'Search finished, found ' + out.length + ' page(s) matching the search query.' : 'Your search did not match any documents. Check the spelling or try fewer words.';
+    var re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+    $('#hits').innerHTML = out.map(function (r) {
+      return '<li><a href="#' + r.p.id + '?q=' + encodeURIComponent(q) + '">' + r.p.dataset.title + '</a><div class="ctx">&hellip;' + esc(r.ctx).replace(re, function (m) { return '<mark>' + m + '</mark>'; }) + '&hellip;</div></li>';
+    }).join('');
+    history.replaceState(null, '', '#');
+    show('__search');
+  }
+  $('#searchForm').addEventListener('submit', function (e) { e.preventDefault(); search($('#q').value); });
+
+  /* ---------- Mobile navigation ---------- */
+  $('#menuBtn').addEventListener('click', function () { var o = $('#side').classList.toggle('open'); this.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+
+  /* ---------- Chart data (reference + chooser) ---------- */
+  var CHARTS = [
+    { name: 'Number / gauge', fam: 'Basic', what: 'One headline figure: count, percentage, average, median, total, lowest or highest, as a number, gauge or bullet.', needs: 'Nothing for a record count; a number field for averages; a condition (filter) for percentages.', tips: 'Add a date field for a sparkline and change since the last period; add a target for progress.', goals: ['single', 'progress'] },
+    { name: 'Bar / column', fam: 'Basic', what: 'Compare categories by count, percentage or average; stacked, side by side or 100% stacked.', needs: 'A category field (or a number grouped into ranges); optional colour-by field; a number field for averages.', tips: 'Horizontal bars suit long labels. Averages can show error bars.', goals: ['compare', 'part'] },
+    { name: 'Line / area (over time)', fam: 'Basic', what: 'Change over time: records per period, running totals or averages, as lines, steps, areas or columns.', needs: 'A date field; optionally a number field and a field for separate lines.', tips: 'A running total with a target line makes a recruitment chart.', goals: ['trend'] },
+    { name: 'Pie / donut', fam: 'Basic', what: 'Share of records in each category (up to 7 slices; the rest become Other).', needs: 'A category field.', tips: 'Best with 2 to 5 categories; use bars for more.', goals: ['part'] },
+    { name: 'Scatter / bubble', fam: 'Basic', what: 'How two numbers relate, with optional trend line (r, R&sup2;) and bubble size for a third number.', needs: 'An X field (number or date) and a Y number field.', tips: 'Colour by a category to compare groups.', goals: ['relationship'] },
+    { name: 'Table / cross-tab', fam: 'Basic', what: 'Counts by one or two categories with totals and percentages.', needs: 'A row field; optional column field.', tips: 'Click a row to filter the dashboard.', goals: ['compare', 'table'] },
+    { name: 'Histogram', fam: 'Statistics', what: 'Distribution of a number, with the median (and optionally mean) marked; overlay groups.', needs: 'A number field.', tips: 'Set a bar width (e.g. 5 years) for clean bins.', goals: ['distribution'] },
+    { name: 'Box plot', fam: 'Statistics', what: 'Median, quartiles and spread, side by side for groups.', needs: 'A number field; optional group field.', tips: 'Add a target line for clinical thresholds.', goals: ['distribution', 'compare'] },
+    { name: 'Violin', fam: 'Statistics', what: 'The full shape of a distribution for each group.', needs: 'A number field; optional group field.', tips: 'Useful when a distribution has two peaks.', goals: ['distribution'] },
+    { name: '2D histogram / contour / 3D surface', fam: 'Statistics', what: 'Where pairs of numbers are most common, or the average of a third number over a grid.', needs: 'Two number fields; optional third number field.', tips: 'Contour is smoother; 3D surface can be rotated.', goals: ['relationship', 'distribution'] },
+    { name: 'Scatter matrix', fam: 'Statistics', what: 'Every pair of 2 to 6 number fields in a grid of scatter plots.', needs: '2 to 6 number fields.', tips: 'Drag to select points across all panels.', goals: ['relationship'] },
+    { name: 'Parallel coordinates', fam: 'Statistics', what: 'Records across 2 to 8 number fields; drag on an axis to filter lines.', needs: '2 to 8 number fields; optional colour-by field.', tips: 'Good for spotting groups with different profiles.', goals: ['relationship'] },
+    { name: 'Heatmap (two categories)', fam: 'Statistics', what: 'Counts, row percentages or averages for every combination of two categories.', needs: 'A row field and a column field.', tips: 'Use averages, e.g. blood pressure by diagnosis and age group.', goals: ['compare', 'table'] },
+    { name: 'Treemap / sunburst / icicle', fam: 'Part of a whole & flow', what: 'Nested categories (up to three levels) as rectangles, rings or layers.', needs: '1 to 3 category fields, e.g. site, district, sex.', tips: 'Click a tile to zoom in.', goals: ['part'] },
+    { name: 'Sankey (flow)', fam: 'Part of a whole & flow', what: 'How records move between the categories of 2 to 5 fields.', needs: '2 to 5 category fields in order.', tips: 'Regrouped calculated fields keep flows readable.', goals: ['flow'] },
+    { name: 'Funnel / funnel area', fam: 'Part of a whole & flow', what: 'Drop-off through stages, each defined by REDCap logic.', needs: '2 to 12 steps, each with a label and logic.', tips: 'Suits screening, consent and follow-up.', goals: ['flow', 'progress'] },
+    { name: 'Waterfall', fam: 'Part of a whole & flow', what: 'Start from a count and add or remove groups to reach a result.', needs: 'Steps marked = (start), + or &minus;, each with logic.', tips: 'A quick CONSORT-style summary.', goals: ['flow'] },
+    { name: 'Population pyramid', fam: 'Part of a whole & flow', what: 'Two groups back to back across bands, e.g. age by sex.', needs: 'A band field (or a number with a band width) and a two-category split field.', tips: 'Band width 5 or 10 for ages.', goals: ['distribution', 'compare'] },
+    { name: 'Timeline (Gantt)', fam: 'Time & specialised', what: 'Earliest start to latest end date for each category.', needs: 'A category field and a start date; optional end date.', tips: 'Shows recruitment windows per site, with a Today line.', goals: ['trend'] },
+    { name: 'Radar (spider)', fam: 'Time & specialised', what: 'Profiles across 3 to 8 number fields, one shape per group.', needs: '3 to 8 number fields; optional group field.', tips: 'Turn on scaling to compare shapes, not units.', goals: ['compare'] },
+    { name: 'Polar bar (rose)', fam: 'Time & specialised', what: 'Bars arranged in a circle, optionally stacked.', needs: 'A category field; optional stack field.', tips: 'Suits months or directions.', goals: ['compare'] },
+    { name: '3D scatter', fam: 'Time & specialised', what: 'Three number fields in a rotatable 3D space.', needs: 'Three number fields; optional colour-by field.', tips: 'Drag to rotate; scroll to zoom.', goals: ['relationship'] },
+    { name: 'Point / density map', fam: 'Maps', what: 'Where records are, as bubbles on an outline or street map, or a heat map; with your own layers on top.', needs: 'Latitude and longitude fields, or only uploaded layers.', tips: 'Coarser location detail protects privacy.', goals: ['map'] },
+    { name: 'Choropleth (shaded areas)', fam: 'Maps', what: 'Countries, regions or your own areas shaded by counts or averages.', needs: 'An area field whose labels or codes match the boundary names.', tips: 'Upload KML or GeoJSON boundaries under Map layers.', goals: ['map'] },
+    { name: 'Form completion', fam: 'REDCap', what: 'For every form: records Complete, Unverified, Incomplete or with no data.', needs: 'Nothing; it reads the form status fields.', tips: 'A quick data-quality check.', goals: ['progress', 'table'] },
+    { name: 'Text / heading', fam: 'REDCap', what: 'Headings, notes and instructions between charts.', needs: 'Text: # heading, - bullets, **bold**.', tips: 'Set the card to No card for a plain section title.', goals: [] }
+  ];
+  function renderCatalogue() {
+    var q = $('#catFilter').value.trim().toLowerCase();
+    var fams = CHARTS.map(function (c) { return c.fam; }).filter(function (f, i, a) { return a.indexOf(f) === i; });
+    var html = fams.map(function (f) {
+      var rows = CHARTS.filter(function (c) { return c.fam === f && (!q || (c.name + ' ' + c.what + ' ' + c.needs + ' ' + c.tips).toLowerCase().indexOf(q) >= 0); });
+      if (!rows.length) return '';
+      return '<table class="doc"><caption>' + esc(f) + '</caption><thead><tr><th style="width:22%">Chart</th><th>Shows</th><th style="width:30%">Fields needed</th></tr></thead><tbody>' +
+        rows.map(function (c) { return '<tr><td><b>' + esc(c.name) + '</b></td><td>' + c.what + '<br><small><i>Tip:</i> ' + c.tips + '</small></td><td>' + c.needs + '</td></tr>'; }).join('') + '</tbody></table>';
+    }).join('');
+    $('#catTables').innerHTML = html || '<p>No chart types match.</p>';
+  }
+  $('#catFilter').addEventListener('input', renderCatalogue);
+  renderCatalogue();
+
+  var GOALS = [
+    ['single', 'One key number', 'Total records, % consented, average age'],
+    ['compare', 'Comparison between groups', 'Sites, diagnoses or study arms side by side'],
+    ['trend', 'Change over time', 'Recruitment, visits per month'],
+    ['distribution', 'Spread of a number', 'Age, blood pressure, BMI'],
+    ['relationship', 'How numbers relate', 'Weight against height, dose against response'],
+    ['part', 'Parts of a whole', 'Share in each category, nested groups'],
+    ['flow', 'Flow or drop-off', 'Screening to follow-up, care pathways'],
+    ['progress', 'Progress and data quality', 'Targets, form completion'],
+    ['map', 'Places', 'GPS points, districts, facilities'],
+    ['table', 'Exact numbers', 'Counts by two categories']
+  ];
+  $('#finderTable tbody').innerHTML = GOALS.map(function (g) {
+    var fit = CHARTS.filter(function (c) { return c.goals.indexOf(g[0]) >= 0; }).map(function (c, i) { return i === 0 ? '<b>' + esc(c.name) + '</b>' : esc(c.name); });
+    return '<tr><td>' + esc(g[1]) + '</td><td>' + esc(g[2]) + '</td><td>' + fit.join(', ') + '</td></tr>';
+  }).join('');
+
+  /* ---------- Palettes ---------- */
+  var PALS = [
+    ['ChArt Studio', ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'], true],
+    ['Okabe-Ito', ['#0072b2', '#e69f00', '#009e73', '#cc79a7', '#56b4e9', '#d55e00'], true],
+    ['REDCap', ['#337ab7', '#b03a2e', '#e09b1a', '#2e7d32', '#6f42c1', '#17a2b8'], true],
+    ['ggplot', ['#f8766d', '#b79f00', '#00bfc4', '#00ba38', '#619cff', '#f564e3'], true],
+    ['ColorBrewer Dark2', ['#1b9e77', '#d95f02', '#7570b3', '#e7298a', '#66a61e', '#e6ab02'], true],
+    ['Bold (Set1)', ['#e41a1c', '#377eb8', '#4daf4a', '#984ea3', '#ff7f00', '#a65628'], true],
+    ['Tableau 10', ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7'], false],
+    ['seaborn deep', ['#4c72b0', '#dd8452', '#55a868', '#c44e52', '#8172b3', '#937860', '#da8bc3', '#8c8c8c'], false],
+    ['Soft (Set2)', ['#66c2a5', '#fc8d62', '#8da0cb', '#e78ac3', '#a6d854', '#ffd92f'], false],
+    ['Pastel', ['#8dd3c7', '#bebada', '#fb8072', '#80b1d3', '#fdb462', '#b3de69'], false],
+    ['Ocean', ['#023e8a', '#0096c7', '#2a9d8f', '#48cae4', '#264653', '#90e0ef'], false],
+    ['Sunset', ['#7c1d6f', '#e34f6f', '#faa476', '#dc3977', '#f0746e', '#fcde9c'], false],
+    ['Earth', ['#8c510a', '#35978f', '#bf812d', '#01665e', '#dfc27d', '#543005'], false],
+    ['Forest', ['#2d6a4f', '#bc6c25', '#52b788', '#6d597a', '#dda15e', '#1b4332'], false],
+    ['Neon (dark themes)', ['#00e5ff', '#ff4081', '#ffd740', '#69f0ae', '#b388ff', '#ff6e40'], false],
+    ['Viridis (ordered)', ['#440154', '#414487', '#2a788e', '#22a884', '#7ad151', '#fde725'], false],
+    ['Cividis (ordered)', ['#00204d', '#31446b', '#666970', '#958f78', '#cbba69', '#ffea46'], false],
+    ['Blues (ordered)', ['#0b3c5d', '#1d6fa5', '#4f9fd6', '#8cc4ec', '#c5e2f7'], false]
+  ];
+  $('#palTable tbody').innerHTML = PALS.map(function (p) {
+    return '<tr><td>' + esc(p[0]) + '</td><td><span class="strip">' + p[1].map(function (c) { return '<span style="background:' + c + '"></span>'; }).join('') + '</span></td><td>' + (p[2] ? 'Checked' : 'Not checked') + '</td></tr>';
+  }).join('');
+
+  /* ---------- CSV template ---------- */
+  $('#csvTemplate').addEventListener('click', function () {
+    var csv = 'facility_name,type,ownership,latitude,longitude\r\nExample Health Centre,Health centre,Government,-15.7861,35.0058\r\nExample District Hospital,Hospital,Government,-15.8030,35.0210\r\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'chart-studio-facilities-template.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- Number ranges ---------- */
+  function renderBins() {
+    var cuts = $('#binCuts').value.split(/[\s;,]+/).filter(function (x) { return x !== '' && !isNaN(x); }).map(Number)
+      .filter(function (v, i, a) { return a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    var v = parseFloat($('#binVal').value);
+    if (!cuts.length) { $('#binList').textContent = 'Enter at least one cut point.'; return; }
+    var labels = ['<' + cuts[0]];
+    for (var i = 0; i < cuts.length - 1; i++) labels.push(cuts[i] + ' to <' + cuts[i + 1]);
+    labels.push('≥' + cuts[cuts.length - 1]);
+    var hit = isNaN(v) ? -1 : cuts.filter(function (c) { return v >= c; }).length;
+    $('#binList').innerHTML = labels.map(function (l, j) { return '<span' + (j === hit ? ' class="hit"' : '') + '>' + esc(l) + '</span>'; }).join('') +
+      (hit >= 0 ? ' &larr; ' + esc(String(v)) + ' falls in the highlighted group' : '');
+  }
+  $('#binCuts').addEventListener('input', renderBins);
+  $('#binVal').addEventListener('input', renderBins);
+  renderBins();
+
+  /* ---------- Formula tester (same rules as ChArt Studio's calculated fields) ---------- */
+  var FUNCS = ['if', 'round', 'roundup', 'rounddown', 'abs', 'sqrt', 'exp', 'ln', 'log', 'log10', 'floor', 'ceil', 'min', 'max', 'sum', 'mean', 'datediff', 'year', 'month', 'day', 'weekday', 'isblank', 'isnumber'];
+  var PREC = { or: 1, and: 2, '=': 4, '==': 4, '!=': 4, '<>': 4, '<': 4, '<=': 4, '>': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '%': 6, '^': 8 };
+  function tokenize(src) {
+    var re = /\s+|(\d+(?:\.\d+)?|\.\d+)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\[([a-z][a-z0-9_]*)(?:\(([a-z0-9_\-.]+)\))?\])|([a-z_][a-z0-9_]*)|(<=|>=|<>|!=|==|&&|\|\||[=<>+\-*\/^%(),])/iy;
+    var out = [], m;
+    re.lastIndex = 0;
+    while (re.lastIndex < src.length) {
+      var at = re.lastIndex;
+      m = re.exec(src);
+      if (!m) throw new Error('Unexpected character near "' + src.slice(at, at + 10) + '".');
+      if (m[1]) out.push(['num', parseFloat(m[1])]);
+      else if (m[2]) out.push(['str', m[2].slice(1, -1)]);
+      else if (m[3]) out.push(['field', m[4].toLowerCase(), m[5] || null]);
+      else if (m[6]) out.push(['id', m[6].toLowerCase()]);
+      else if (m[7]) out.push(['op', m[7] === '&&' ? 'and' : m[7] === '||' ? 'or' : m[7]]);
+    }
+    return out;
+  }
+  function parse(src) {
+    if (!src.trim()) throw new Error('Enter a formula.');
+    var t = tokenize(src), pos = 0;
+    function peek() { return t[pos]; }
+    function binOp() { var x = peek(); if (!x) return null; if (x[0] === 'op' && PREC[x[1]]) return x[1]; if (x[0] === 'id' && (x[1] === 'and' || x[1] === 'or')) return x[1]; return null; }
+    function expr(min) {
+      var left = prefix(), op;
+      while ((op = binOp()) !== null) {
+        var p = PREC[op]; if (p < min) break;
+        pos++;
+        left = ['bin', op, left, expr(op === '^' ? p : p + 1)];
+      }
+      return left;
+    }
+    function expect(op) { var x = peek(); if (!x || x[0] !== 'op' || x[1] !== op) throw new Error('Expected "' + op + '".'); pos++; }
+    function prefix() {
+      var x = peek(); if (!x) throw new Error('The formula ends too early.');
+      pos++;
+      if (x[0] === 'num' || x[0] === 'str') return [x[0], x[1]];
+      if (x[0] === 'field') return ['field', x[1], x[2]];
+      if (x[0] === 'op') {
+        if (x[1] === '(') { var e = expr(0); expect(')'); return e; }
+        if (x[1] === '-') return ['neg', expr(7)];
+        if (x[1] === '+') return expr(7);
+        throw new Error('Unexpected "' + x[1] + '".');
+      }
+      var name = x[1];
+      if (name === 'not') return ['not', expr(3)];
+      if (name === 'true') return ['num', 1];
+      if (name === 'false') return ['num', 0];
+      var n = peek();
+      if (n && n[0] === 'op' && n[1] === '(') {
+        if (FUNCS.indexOf(name) < 0) throw new Error('Unknown function ' + name + '().');
+        pos++;
+        var args = [];
+        var c = peek();
+        if (!(c && c[0] === 'op' && c[1] === ')')) {
+          for (;;) { args.push(expr(0)); var cm = peek(); if (cm && cm[0] === 'op' && cm[1] === ',') { pos++; continue; } break; }
+        }
+        expect(')');
+        return ['call', name, args];
+      }
+      throw new Error('Unknown word "' + name + '". Put field names in [square brackets].');
+    }
+    var ast = expr(0);
+    if (pos < t.length) throw new Error('Unexpected "' + t[pos][1] + '".');
+    return ast;
+  }
+  function num(v) { if (v === null || v === undefined || v === '') return null; if (typeof v === 'number') return v; var s = String(v).replace(',', '.').trim(); return s !== '' && !isNaN(s) ? parseFloat(s) : null; }
+  function truthy(v) { if (v === null || v === '') return false; var n = num(v); return n !== null ? n !== 0 : true; }
+  function dateOf(v) { if (v === null || v === '') return null; var s = String(v).toLowerCase(); if (s === 'today') { var d = new Date(); d.setHours(0, 0, 0, 0); return d; } if (s === 'now') return new Date(); return /^\d{4}-\d{2}-\d{2}/.test(s) ? new Date(s.length === 10 ? s + 'T00:00:00' : s.replace(' ', 'T')) : null; }
+  function evaluate(n, get) {
+    switch (n[0]) {
+      case 'num': case 'str': return n[1];
+      case 'field': return get(n[1], n[2]);
+      case 'neg': var v = num(evaluate(n[1], get)); return v === null ? null : -v;
+      case 'not': return truthy(evaluate(n[1], get)) ? 0 : 1;
+      case 'bin':
+        var op = n[1];
+        if (op === 'and') return truthy(evaluate(n[2], get)) && truthy(evaluate(n[3], get)) ? 1 : 0;
+        if (op === 'or') return truthy(evaluate(n[2], get)) || truthy(evaluate(n[3], get)) ? 1 : 0;
+        var a = evaluate(n[2], get), b = evaluate(n[3], get);
+        if (['=', '==', '!=', '<>'].indexOf(op) >= 0) {
+          var x = num(a === null ? '' : a), y = num(b === null ? '' : b);
+          var eq = x !== null && y !== null ? Math.abs(x - y) < 1e-9 : String(a === null ? '' : a) === String(b === null ? '' : b);
+          return (op === '=' || op === '==') === eq ? 1 : 0;
+        }
+        if (['<', '<=', '>', '>='].indexOf(op) >= 0) {
+          if (a === null || b === null || a === '' || b === '') return 0;
+          var p = num(a), q = num(b); if (p === null || q === null) { p = String(a); q = String(b); }
+          return { '<': p < q, '<=': p <= q, '>': p > q, '>=': p >= q }[op] ? 1 : 0;
+        }
+        var l = num(a), r = num(b);
+        if (l === null || r === null) return null;
+        switch (op) { case '+': return l + r; case '-': return l - r; case '*': return l * r; case '/': return r === 0 ? null : l / r; case '%': return r === 0 ? null : l % r; case '^': return Math.pow(l, r); }
+        return null;
+      case 'call':
+        var fn = n[1], args = n[2];
+        if (fn === 'if') { if (args.length < 2) throw new Error('if() needs a condition and a value.'); return truthy(evaluate(args[0], get)) ? evaluate(args[1], get) : (args[2] ? evaluate(args[2], get) : null); }
+        var vals = args.map(function (x) { return evaluate(x, get); });
+        var n0 = num(vals[0]);
+        switch (fn) {
+          case 'isblank': return vals[0] === null || vals[0] === '' ? 1 : 0;
+          case 'isnumber': return n0 !== null ? 1 : 0;
+          case 'round': case 'roundup': case 'rounddown':
+            if (n0 === null) return null; var m = Math.pow(10, vals[1] !== undefined ? num(vals[1]) : 0);
+            return fn === 'roundup' ? Math.ceil(n0 * m) / m : fn === 'rounddown' ? Math.floor(n0 * m) / m : Math.round(n0 * m) / m;
+          case 'abs': return n0 === null ? null : Math.abs(n0);
+          case 'sqrt': return n0 === null || n0 < 0 ? null : Math.sqrt(n0);
+          case 'exp': return n0 === null ? null : Math.exp(n0);
+          case 'ln': return n0 === null || n0 <= 0 ? null : Math.log(n0);
+          case 'log10': return n0 === null || n0 <= 0 ? null : Math.log10(n0);
+          case 'log': var base = vals[1] !== undefined ? num(vals[1]) : 10; return n0 === null || n0 <= 0 || !base || base <= 0 || base === 1 ? null : Math.log(n0) / Math.log(base);
+          case 'floor': return n0 === null ? null : Math.floor(n0);
+          case 'ceil': return n0 === null ? null : Math.ceil(n0);
+          case 'min': case 'max': case 'sum': case 'mean':
+            var ns = vals.map(num).filter(function (x) { return x !== null; });
+            if (!ns.length) return null;
+            if (fn === 'min') return Math.min.apply(null, ns); if (fn === 'max') return Math.max.apply(null, ns);
+            var s = ns.reduce(function (p, c) { return p + c; }, 0); return fn === 'sum' ? s : s / ns.length;
+          case 'year': case 'month': case 'day': case 'weekday':
+            var d = dateOf(vals[0]); if (!d) return null;
+            return fn === 'year' ? d.getFullYear() : fn === 'month' ? d.getMonth() + 1 : fn === 'day' ? d.getDate() : d.getDay();
+          case 'datediff':
+            if (vals.length < 3) throw new Error('datediff() needs two dates and a unit, e.g. datediff([dob], "today", "y").');
+            var d1 = dateOf(vals[0]), d2 = dateOf(vals[1]); if (!d1 || !d2) return null;
+            var div = { y: 31556952, M: 2629746, d: 86400, h: 3600, m: 60, s: 1 }[String(vals[2])];
+            if (!div) throw new Error('datediff() unit must be "y", "M", "d", "h", "m" or "s".');
+            var diff = (d2 - d1) / 1000 / div; return vals[3] !== undefined && truthy(vals[3]) ? diff : Math.abs(diff);
+        }
+    }
+    return null;
+  }
+  var sample = { weight: '70', height: '175', age: '67', sex: '2', enrol_date: '2025-03-01', fu_date: '2025-04-05', temperature: '38.1', dob: '1958-06-14', symptoms: '1,3' };
+  var EXAMPLES = [
+    ['BMI', 'round([weight] / ([height]/100)^2, 1)'],
+    ['Age 65+', 'if([age] >= 65, 1, 0)'],
+    ['Days to follow-up', 'datediff([enrol_date], [fu_date], "d")'],
+    ['Age from date of birth', 'rounddown(datediff([dob], "today", "y"))'],
+    ['Fever', 'if([temperature] >= 37.5, "Fever", "No fever")'],
+    ['Symptom 1 ticked', '[symptoms(1)]'],
+    ['Year enrolled', 'year([enrol_date])']
+  ];
+  $('#fxVars').innerHTML = Object.keys(sample).map(function (k) {
+    return '<label><code>[' + esc(k) + ']</code><input data-var="' + esc(k) + '" value="' + esc(sample[k]) + '" aria-label="Sample value for ' + esc(k) + '"></label>';
+  }).join('');
+  function runFx() {
+    var out = $('#fxOut');
+    try {
+      var v = evaluate(parse($('#fx').value), function (name, code) {
+        if (!(name in sample)) throw new Error('[' + name + '] has no sample value. In your project it would be a field.');
+        var raw = sample[name];
+        if (code !== null) return String(raw).split(',').map(function (s) { return s.trim(); }).indexOf(code) >= 0 ? 1 : 0;
+        return raw === '' ? null : raw;
+      });
+      out.className = 'result';
+      out.textContent = '= ' + (v === null || v === '' ? '(blank)' : (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v));
+    } catch (e) {
+      out.className = 'result err';
+      out.textContent = 'Error: ' + e.message;
+    }
+  }
+  $('#fxExamples').innerHTML += EXAMPLES.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + esc(x[0]) + '</button>'; }).join('');
+  $('#fxExamples').addEventListener('click', function (e) { var b = e.target.closest('[data-ex]'); if (!b) return; $('#fx').value = EXAMPLES[b.dataset.ex][1]; runFx(); });
+  $('#fx').addEventListener('input', runFx);
+  $('#fxVars').addEventListener('input', function (e) { if (e.target.dataset.var) { sample[e.target.dataset.var] = e.target.value; runFx(); } });
+  runFx();
+
+  route();
+})();
+</script>
+</body>
+</html>

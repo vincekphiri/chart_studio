@@ -28,6 +28,8 @@ class Catalog
     /** @var array<int, array{id:int, unique:string, label:string}> */
     public array $events = [];
     public bool $longitudinal = false;
+    /** Whether the project has repeating instruments or events. */
+    public bool $repeating = false;
     public string $recordIdField = '';
 
     public static function load(int $pid): self
@@ -36,6 +38,7 @@ class Catalog
         $proj = new \Project($pid);
         $c->recordIdField = (string)$proj->table_pk;
         $c->longitudinal = (bool)$proj->longitudinal;
+        $c->repeating = method_exists($proj, 'hasRepeatingFormsEvents') ? (bool)$proj->hasRepeatingFormsEvents() : true;
 
         foreach (($proj->forms ?? []) as $formName => $form) {
             $c->forms[(string)$formName] = self::cleanLabel((string)($form['menu'] ?? $formName));

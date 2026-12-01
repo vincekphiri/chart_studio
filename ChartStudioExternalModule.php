@@ -754,6 +754,9 @@ class ChartStudioExternalModule extends AbstractExternalModule
         $totalRows = $this->fetchRows($pid, $c, [], $scope['logic'], $scope, $cross);
         $total = count(array_unique(array_column($totalRows, $c->recordIdField)));
         $this->logicProbe = $totalRows ? [$pid, (string)$totalRows[0][$c->recordIdField]] : null;
+        // Funnel/waterfall step counts by logic: [entries, records]. Steps repeated across charts are counted once,
+        // and a step without its own logic is the dashboard total already counted here.
+        $stepCounts = [self::combineLogic([(string)$scope['logic']]) => [count($totalRows), $total]];
         unset($totalRows);
 
         $results = [];
@@ -826,13 +829,43 @@ class ChartStudioExternalModule extends AbstractExternalModule
             unset($rows);
         }
 
+        // Fast path: steps whose logic only compares choice codes ([field] = "code", <>, and/or, brackets) are
+        // counted in memory from one data fetch, instead of one REDCap filter-logic pass per step.
+        $fast = [];
+        $fastFields = [];
+        foreach ($stepWidgets as $w) {
+            foreach ($w['steps'] as $s) {
+                $own = (string)self::combineLogic([$w['filter'], $s['filter']]);
+                if ($own !== '' && !array_key_exists($own, $fast)) {
+                    $fast[$own] = $this->simpleChoiceLogic($c, $own, $fastFields);
+                }
+            }
+        }
+        $fast = array_filter($fast);
+        if ($fast) {
+            try {
+                $base = $this->fetchRows($pid, $c, array_keys($fastFields), (string)$scope['logic'], $scope, $cross);
+                foreach ($fast as $own => $test) {
+                    $hit = array_filter($base, $test);
+                    $stepCounts[(string)self::combineLogic([$scope['logic'], $own])] = [count($hit), count(array_unique(array_column($hit, $c->recordIdField)))];
+                }
+            } catch (\Throwable $e) {
+                // fall back to REDCap filter logic below
+            }
+            unset($base, $hit);
+        }
+
         foreach ($stepWidgets as $w) {
             $counts = [];
             try {
                 foreach ($w['steps'] as $s) {
-                    $logic = self::combineLogic([$scope['logic'], $w['filter'], $s['filter']]);
-                    $rows = $this->fetchRows($pid, $c, [], $logic, $scope, $cross);
-                    $counts[] = $w['unit'] === 'rows' ? count($rows) : count(array_unique(array_column($rows, $c->recordIdField)));
+                    $logic = (string)self::combineLogic([$scope['logic'], $w['filter'], $s['filter']]);
+                    if (!isset($stepCounts[$logic])) {
+                        $rows = $this->fetchRows($pid, $c, [], $logic, $scope, $cross);
+                        $stepCounts[$logic] = [count($rows), count(array_unique(array_column($rows, $c->recordIdField)))];
+                        unset($rows);
+                    }
+                    $counts[] = $stepCounts[$logic][$w['unit'] === 'rows' ? 0 : 1];
                 }
                 $results[$w['id']] = $agg->steps($w, $counts);
             } catch (\Throwable $e) {
@@ -1009,6 +1042,107 @@ class ChartStudioExternalModule extends AbstractExternalModule
             }
         }
         return null;
+    }
+
+    /**
+     * Turns logic made only of choice-code comparisons - [field] = "code" or [field] <> "code", joined with
+     * and/or and brackets - into a row test. Choice fields hold their raw codes, so an exact string comparison
+     * gives the same answer as REDCap. Returns null for anything else (numbers, dates, functions, checkboxes,
+     * event prefixes...), which is then left to REDCap's own filter logic. Adds the fields used to $fields.
+     */
+    private function simpleChoiceLogic(Catalog $c, string $logic, array &$fields): ?callable
+    {
+        // Only for single-event projects without repeating forms: one row per record, so nothing to interpret.
+        if ($c->longitudinal || $c->repeating) {
+            return null;
+        }
+        $re = '/\G\s*(?:(\()|(\))|\b(and|or)\b|\[([a-z][a-z0-9_]*)\]\s*(=|<>|!=)\s*(?:"([^"]*)"|\'([^\']*)\'))/iu';
+        $tokens = [];
+        $pos = 0;
+        $len = strlen($logic);
+        while ($pos < $len) {
+            if (trim(substr($logic, $pos)) === '') {
+                break;
+            }
+            if (!preg_match($re, $logic, $m, 0, $pos) || $m[0] === '') {
+                return null;
+            }
+            $pos += strlen($m[0]);
+            if (($m[1] ?? '') !== '') {
+                $tokens[] = ['('];
+            } elseif (($m[2] ?? '') !== '') {
+                $tokens[] = [')'];
+            } elseif (($m[3] ?? '') !== '') {
+                $tokens[] = [strtolower($m[3])];
+            } else {
+                $name = strtolower($m[4]);
+                $f = $c->get($name);
+                if ($f === null || $f['kind'] !== Catalog::KIND_CATEGORY || $c->isCalc($name) || !$c->isRequestable($name)) {
+                    return null;
+                }
+                $value = ($m[6] ?? '') !== '' || !isset($m[7]) ? (string)($m[6] ?? '') : (string)$m[7];
+                $tokens[] = ['cmp', $name, $m[5] === '=', $value];
+            }
+        }
+        $i = 0;
+        $parseOr = null;
+        $parseAtom = function () use (&$tokens, &$i, &$parseOr): ?callable {
+            $t = $tokens[$i] ?? null;
+            if ($t === null) {
+                return null;
+            }
+            if ($t[0] === '(') {
+                $i++;
+                $inner = $parseOr();
+                if ($inner === null || ($tokens[$i][0] ?? '') !== ')') {
+                    return null;
+                }
+                $i++;
+                return $inner;
+            }
+            if ($t[0] !== 'cmp') {
+                return null;
+            }
+            $i++;
+            [, $name, $equals, $value] = $t;
+            return fn (array $r): bool => ((string)($r[$name] ?? '') === $value) === $equals;
+        };
+        $parseAnd = function () use (&$tokens, &$i, $parseAtom): ?callable {
+            $left = $parseAtom();
+            while ($left !== null && ($tokens[$i][0] ?? '') === 'and') {
+                $i++;
+                $right = $parseAtom();
+                if ($right === null) {
+                    return null;
+                }
+                $l = $left;
+                $left = fn (array $r): bool => $l($r) && $right($r);
+            }
+            return $left;
+        };
+        $parseOr = function () use (&$tokens, &$i, $parseAnd): ?callable {
+            $left = $parseAnd();
+            while ($left !== null && ($tokens[$i][0] ?? '') === 'or') {
+                $i++;
+                $right = $parseAnd();
+                if ($right === null) {
+                    return null;
+                }
+                $l = $left;
+                $left = fn (array $r): bool => $l($r) || $right($r);
+            }
+            return $left;
+        };
+        $test = $parseOr();
+        if ($test === null || $i !== count($tokens)) {
+            return null;
+        }
+        foreach ($tokens as $t) {
+            if ($t[0] === 'cmp') {
+                $fields[$t[1]] = true;
+            }
+        }
+        return $test;
     }
 
     private static function combineLogic(array $parts): string

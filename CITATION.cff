@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use ChArt Studio in your work, please cite it as below."
+title: "ChArt Studio: Dashboard & Data Visualisation Builder for REDCap"
+abstract: "A REDCap External Module for building interactive dashboards, charts and maps from REDCap project data without code."
+type: software
+authors:
+  - family-names: "Katunga-Phiri"
+    given-names: "Vincent"
+    affiliation: "Malawi Liverpool Wellcome Research Programme"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/vincekphiri/chart_studio"
+url: "https://vincekphiri.github.io/chart_studio/"
+keywords:
+  - REDCap
+  - REDCap external module
+  - dashboard
+  - data visualization
+  - Plotly
+  - clinical research
+  - epidemiology
+  - GIS

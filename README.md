@@ -1,12 +1,38 @@
-# ChArt Studio
+# ChArt Studio – REDCap Dashboards, Charts and Data Visualisation
 
-**Dashboard & Data Visualisation Builder** - *Build. Visualise. Discover.*
+[![Release](https://img.shields.io/github/v/release/vincekphiri/chart_studio?label=release)](https://github.com/vincekphiri/chart_studio/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![REDCap External Module](https://img.shields.io/badge/REDCap-External%20Module-8b0000.svg)](https://projectredcap.org/)
+[![REDCap 14.6.4+](https://img.shields.io/badge/REDCap-14.6.4%2B-blue.svg)](#requirements)
 
-A REDCap External Module. A configurable platform for building interactive dashboards and data
-visualisations within REDCap - without writing code. Charts are drawn with [Plotly](https://plotly.com/javascript/)
-(the engine behind plotly in R and Python) and always show the project's current data.
+**Dashboard & Data Visualisation Builder for REDCap** - *Build. Visualise. Discover.*
+
+**ChArt Studio** is a free, open-source **REDCap External Module** for building **interactive dashboards, charts, graphs and
+maps** from REDCap project data - **without writing code** and without exporting data to R, Python, Excel, Power BI or Tableau.
+Charts are drawn with [Plotly](https://plotly.com/javascript/) (the engine behind plotly in R and Python) and always show the
+project's **live, real-time data**, while respecting REDCap user rights and data access groups.
+
+![A ChArt Studio REDCap dashboard with number tiles, a gauge, a recruitment line chart and bar charts](docs/img/view-dashboard.jpg)
+
+**Use it for:** study recruitment and enrolment dashboards, clinical trial and cohort monitoring, data-quality and form-completion
+tracking, public health and epidemiology surveillance, maps of participants, facilities and districts (GIS), and reporting
+results to study teams, sponsors and site staff.
 
 Developed by **Vincent Katunga-Phiri** (affiliation: Malawi Liverpool Wellcome Research Programme).
+
+**Documentation:** [user manual](https://vincekphiri.github.io/chart_studio/manual.html) ·
+[project website](https://vincekphiri.github.io/chart_studio/)
+
+## Features at a glance
+
+* **26 chart types** - bar, line, pie/donut, scatter, table/cross-tab, histogram, box plot, violin, heatmap, treemap, sunburst,
+  Sankey, funnel, waterfall, population pyramid, timeline (Gantt), radar, 3D scatter, choropleth and point/heat maps.
+* **No-code dashboard builder** with drag-and-drop layout, live preview and an automatic starter dashboard.
+* **Calculated fields** (BMI, age groups, days between dates) in REDCap calculation syntax.
+* **Interactive filtering** - click any bar to filter every chart; filters for data access group, event and date range.
+* **Maps** with your own **KML, KMZ, GeoJSON and CSV** boundaries and points (e.g. districts and health facilities).
+* **17 themes and 18 colour palettes**, including colour-blind-safe palettes.
+* **Privacy by design** - only aggregates leave the server, small counts can be suppressed, user rights are enforced.
 
 ## Installation
 

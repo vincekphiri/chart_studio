@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChArt Studio – REDCap Dashboards, Charts &amp; Data Visualisation (External Module)</title>
+<meta name="description" content="ChArt Studio is a free, open-source REDCap External Module for building interactive dashboards, charts and maps from REDCap project data without code. 26 chart types, calculated fields, GIS maps, live data, user rights respected.">
+<meta name="keywords" content="REDCap, REDCap external module, REDCap dashboard, REDCap charts, REDCap data visualization, REDCap reports, Plotly, clinical research dashboard, epidemiology, public health, GIS maps, open source">
+<meta name="author" content="Vincent Katunga-Phiri">
+<link rel="canonical" href="https://vincekphiri.github.io/chart_studio/">
+<link rel="icon" href="img/chart-studio-mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChArt Studio – REDCap Dashboards, Charts & Data Visualisation">
+<meta property="og:description" content="Free, open-source REDCap External Module: build interactive, live dashboards and maps from REDCap data without code.">
+<meta property="og:url" content="https://vincekphiri.github.io/chart_studio/">
+<meta property="og:image" content="https://vincekphiri.github.io/chart_studio/img/view-dashboard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ChArt Studio",
+  "alternateName": "ChArt Studio - Dashboard & Data Visualisation Builder",
+  "description": "A REDCap External Module for building interactive dashboards, charts and maps from REDCap project data without code.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Data visualisation, REDCap External Module",
+  "operatingSystem": "Web (REDCap 14.6.4 or later, PHP 8.0 or later)",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Vincent Katunga-Phiri", "affiliation": { "@type": "Organization", "name": "Malawi Liverpool Wellcome Research Programme" } },
+  "codeRepository": "https://github.com/vincekphiri/chart_studio",
+  "downloadUrl": "https://github.com/vincekphiri/chart_studio/releases/latest",
+  "softwareHelp": "https://vincekphiri.github.io/chart_studio/manual.html",
+  "screenshot": "https://vincekphiri.github.io/chart_studio/img/view-dashboard.jpg",
+  "keywords": "REDCap, dashboard, data visualization, charts, Plotly, maps, GIS, clinical research, epidemiology"
+}
+</script>
+<style>
+:root { --brand: #7a1f1f; --ink: #222; --muted: #5f5f5f; --line: #e3e3e3; --bg: #fcfcfc; --link: #2a6fb0; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8e8e8; --muted: #a8a8a8; --line: #333; --bg: #1c1c1c; --link: #7fb3e6; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--link); }
+header { background: var(--brand); color: #fff; padding: 14px 16px; }
+header .in, main, footer { max-width: 960px; margin: 0 auto; }
+header .in { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header img { width: 30px; height: 30px; background: #fff; border-radius: 4px; padding: 2px; }
+header b { font: 700 21px Georgia, "Roboto Slab", serif; }
+header nav { margin-left: auto; display: flex; gap: 16px; font-size: 15px; }
+header nav a { color: #fff; }
+main { padding: 28px 16px 40px; }
+h1 { font: 700 34px/1.2 Georgia, "Roboto Slab", serif; margin: 0 0 10px; }
+h2 { font: 700 24px/1.25 Georgia, "Roboto Slab", serif; margin: 34px 0 10px; }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 18px; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 24px; }
+.cta a { display: inline-block; padding: 9px 16px; border: 1px solid var(--brand); text-decoration: none; font-weight: 600; }
+.cta a.primary { background: var(--brand); color: #fff; }
+.cta a:not(.primary) { color: var(--brand); background: transparent; }
+@media (prefers-color-scheme: dark) { .cta a:not(.primary) { color: #f0a39a; border-color: #f0a39a; } }
+figure { margin: 0 0 8px; border: 1px solid var(--line); }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 14px; color: var(--muted); padding: 6px 10px; }
+ul { padding-left: 22px; }
+li { margin: 4px 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+code { font-family: Consolas, Menlo, monospace; font-size: 90%; }
+footer { padding: 18px 16px 30px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 28px; } header nav { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img src="img/chart-studio-mark.svg" alt=""><b>ChArt Studio</b>
+  <nav><a href="manual.html">User manual</a><a href="https://github.com/vincekphiri/chart_studio">GitHub</a><a href="https://github.com/vincekphiri/chart_studio/releases/latest">Download</a></nav>
+</div></header>
+<main>
+  <h1>ChArt Studio: interactive dashboards and charts for REDCap</h1>
+  <p class="lead">A free, open-source REDCap External Module for building live dashboards, charts, graphs and maps from REDCap project data &mdash; without code, exports or extra software. <i>Build. Visualise. Discover.</i></p>
+  <div class="cta">
+    <a class="primary" href="https://github.com/vincekphiri/chart_studio/releases/latest">Download the latest release</a>
+    <a href="manual.html">Read the user manual</a>
+    <a href="https://github.com/vincekphiri/chart_studio">View the source on GitHub</a>
+  </div>
+  <figure><img src="img/view-dashboard.jpg" alt="ChArt Studio dashboard in REDCap showing number tiles, a consent gauge and a recruitment trend"><figcaption>A REDCap dashboard built with ChArt Studio (dummy data).</figcaption></figure>
+
+  <h2>What is ChArt Studio?</h2>
+  <p>ChArt Studio turns the data in a REDCap project into <b>interactive dashboards</b> for study teams, sponsors, site staff and managers. Designers build dashboards by pointing and clicking; viewers see <b>real-time data</b> filtered to what their REDCap user rights allow. Charts are drawn with <b>Plotly</b>, the same engine used by plotly in R and Python.</p>
+
+  <h2>Features</h2>
+  <div class="grid">
+    <div><ul>
+      <li><b>26 chart types</b>: bar, line, pie, scatter, tables, histogram, box plot, violin, heatmap, treemap, sunburst, Sankey, funnel, waterfall, population pyramid, Gantt timeline, radar, 3D and maps.</li>
+      <li><b>No-code builder</b> with live preview, drag-and-drop layout and an automatic starter dashboard.</li>
+      <li><b>Calculated fields</b> such as BMI, age groups or days between dates, in REDCap calculation syntax.</li>
+    </ul></div>
+    <div><ul>
+      <li><b>Click-to-filter</b> every chart, plus filters for data access group, event and date range.</li>
+      <li><b>GIS maps</b> with your own KML, KMZ, GeoJSON and CSV layers, e.g. district boundaries and health facilities.</li>
+      <li><b>Privacy by design</b>: only aggregates leave the server, small counts can be hidden, user rights and DAGs are enforced.</li>
+    </ul></div>
+  </div>
+
+  <h2>Who is it for?</h2>
+  <p>Research teams using REDCap for <b>clinical trials, cohort studies, surveys, public health and epidemiology surveillance</b> who need recruitment dashboards, data-quality monitoring, site reports and maps without moving data out of REDCap.</p>
+
+  <h2>Installation</h2>
+  <ol>
+    <li>Download <code>chart_studio_v1.0.0.zip</code> from the <a href="https://github.com/vincekphiri/chart_studio/releases/latest">latest release</a> (or install it from the REDCap Repo once listed).</li>
+    <li>Unzip it into <code>&lt;redcap-root&gt;/modules/</code>, keeping the folder name <code>chart_studio_v1.0.0</code>.</li>
+    <li>Enable it in <i>Control Center &rsaquo; External Modules</i>, then in your project.</li>
+  </ol>
+  <table>
+    <tr><th>Requires</th><td>REDCap 14.6.4 or later (External Module framework 16), PHP 8.0 or later</td></tr>
+    <tr><th>Licence</th><td>MIT (free and open source)</td></tr>
+    <tr><th>Developer</th><td>Vincent Katunga-Phiri (affiliation: Malawi Liverpool Wellcome Research Programme)</td></tr>
+  </table>
+
+  <h2>Screenshots</h2>
+  <div class="grid">
+    <figure><img src="img/view-maps.jpg" alt="REDCap map dashboard with participant locations, a district boundary and health facilities" loading="lazy"><figcaption>Maps with your own boundaries and facilities.</figcaption></figure>
+    <figure><img src="img/view-flows.jpg" alt="Treemap, sunburst and Sankey flow chart of REDCap data on a dark theme" loading="lazy"><figcaption>Flows and part-of-a-whole charts.</figcaption></figure>
+    <figure><img src="img/view-statistics.jpg" alt="Histogram, box plot and violin plot of REDCap data" loading="lazy"><figcaption>Statistical charts.</figcaption></figure>
+    <figure><img src="img/editor-data.jpg" alt="ChArt Studio chart editor with live preview" loading="lazy"><figcaption>The chart editor with live preview.</figcaption></figure>
+  </div>
+</main>
+<footer>&copy; 2026 Vincent Katunga-Phiri. ChArt Studio is released under the MIT licence. REDCap is developed by Vanderbilt University; ChArt Studio is an independent External Module.</footer>
+</body>
+</html>

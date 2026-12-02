@@ -12,7 +12,7 @@ maps** from REDCap project data - **without writing code** and without exporting
 Charts are drawn with [Plotly](https://plotly.com/javascript/) (the engine behind plotly in R and Python) and always show the
 project's **live, real-time data**, while respecting REDCap user rights and data access groups.
 
-![A ChArt Studio REDCap dashboard with number tiles, a gauge, a recruitment line chart and bar charts](docs/img/view-dashboard.jpg)
+![ChArt Studio REDCap dashboard in edit mode on a dark theme: 30,000 records with number tiles, a consent gauge, a recruitment line chart against target, an outcome donut, monthly enrolment by site and a bubble chart](docs/img/readme-dashboard.png)
 
 **Use it for:** study recruitment and enrolment dashboards, clinical trial and cohort monitoring, data-quality and form-completion
 tracking, public health and epidemiology surveillance, maps of participants, facilities and districts (GIS), and reporting
